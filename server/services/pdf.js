@@ -1,0 +1,34 @@
+// Mini-générateur PDF sans dépendance (polices Helvetica standard, JPEG, tableaux). Coordonnées en points, origine en haut à gauche (A4 = 595 x 842).
+const W={r:[278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584, 761, 556, 761, 222, 556, 333, 1000, 556, 556, 333, 1000, 667, 333, 1000, 761, 611, 761, 761, 222, 222, 333, 333, 350, 556, 1000, 333, 1000, 500, 333, 944, 761, 500, 667, 278, 333, 556, 556, 556, 556, 260, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 556, 537, 278, 333, 333, 365, 556, 834, 834, 834, 611, 667, 667, 667, 667, 667, 667, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 500, 556, 556, 556, 556, 278, 278, 278, 278, 556, 556, 556, 556, 556, 556, 556, 584, 611, 556, 556, 556, 556, 500, 556, 500],b:[278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584, 761, 556, 761, 278, 556, 500, 1000, 556, 556, 333, 1000, 667, 333, 1000, 761, 611, 761, 761, 278, 278, 500, 500, 350, 556, 1000, 333, 1000, 556, 333, 944, 761, 500, 667, 278, 333, 556, 556, 556, 556, 280, 556, 333, 737, 370, 556, 584, 333, 737, 333, 400, 584, 333, 333, 333, 611, 556, 278, 333, 333, 365, 556, 834, 834, 834, 611, 722, 722, 722, 722, 722, 722, 1000, 722, 667, 667, 667, 667, 278, 278, 278, 278, 722, 722, 778, 778, 778, 778, 778, 584, 778, 722, 722, 722, 722, 667, 667, 611, 556, 556, 556, 556, 556, 556, 889, 556, 556, 556, 556, 556, 278, 278, 278, 278, 611, 611, 611, 611, 611, 611, 611, 584, 611, 611, 611, 611, 611, 556, 611, 556]};
+const SPECIAL={'\u2019':"'",'\u2018':"'",'\u2013':'-','\u2014':'-','\u0153':'oe','\u0152':'OE','\u2026':'...','\u202f':' ','\u00a0':' '};
+const enc=s=>String(s??'').replace(/[\u2018\u2019\u2013\u2014\u0153\u0152\u2026\u202f\u00a0]/g,c=>SPECIAL[c]).replace(/[^\x00-\xff]/g,'?');
+const esc=s=>enc(s).replace(/([\\()])/g,'\\$1').replace(/[\r\n]/g,' ');
+const f2=n=>(Math.round(n*100)/100).toString();
+class Pdf{
+ constructor(){this.pages=[];this.images=[];this.cur=null;this.W=595;this.H=842;}
+ page(){this.cur={ops:[],imgs:[]};this.pages.push(this.cur);return this;}
+ textWidth(s,size=10,bold=false){const t=W[bold?'b':'r'];let w=0;for(const ch of enc(s))w+=t[Math.min(255,Math.max(32,ch.charCodeAt(0)))-32];return w*size/1000;}
+ text(x,y,s,o={}){const size=o.size||10,bold=!!o.bold;let tx=x;const tw=this.textWidth(s,size,bold);
+  if(o.align==='center')tx=x+(o.w||0)/2-tw/2;else if(o.align==='right')tx=x+(o.w||0)-tw;
+  const c=o.color||[0,0,0];this.cur.ops.push(`BT ${f2(c[0])} ${f2(c[1])} ${f2(c[2])} rg /${bold?'F2':'F1'} ${size} Tf ${f2(tx)} ${f2(this.H-y-size*0.8)} Td (${esc(s)}) Tj ET`);return tw;}
+ wrap(s,maxW,size=10,bold=false){const out=[];for(const para of String(s??'').split(/\n/)){let line='';for(const word of para.split(/\s+/).filter(Boolean)){const t=line?line+' '+word:word;if(this.textWidth(t,size,bold)<=maxW||!line)line=t;else{out.push(line);line=word;}}out.push(line);}return out;}
+ rect(x,y,w,h,o={}){const ops=this.cur.ops;if(o.fill){const c=o.fill;ops.push(`${f2(c[0])} ${f2(c[1])} ${f2(c[2])} rg ${f2(x)} ${f2(this.H-y-h)} ${f2(w)} ${f2(h)} re f`);}
+  if(o.stroke!==false&&(o.stroke||!o.fill)){const c=o.stroke||[0,0,0];ops.push(`${f2(o.lw||0.5)} w ${f2(c[0])} ${f2(c[1])} ${f2(c[2])} RG ${f2(x)} ${f2(this.H-y-h)} ${f2(w)} ${f2(h)} re S`);}}
+ line(x1,y1,x2,y2,o={}){const c=o.color||[0,0,0];this.cur.ops.push(`${f2(o.lw||0.5)} w ${f2(c[0])} ${f2(c[1])} ${f2(c[2])} RG ${f2(x1)} ${f2(this.H-y1)} m ${f2(x2)} ${f2(this.H-y2)} l S`);}
+ image(buf,x,y,w,h){if(!Buffer.isBuffer(buf)||buf[0]!==0xff||buf[1]!==0xd8)return false;let i=2,info=null;
+  while(i<buf.length){if(buf[i]!==0xff){i++;continue;}const m=buf[i+1];if(m>=0xc0&&m<=0xcf&&![0xc4,0xc8,0xcc].includes(m)){info={h:buf.readUInt16BE(i+5),w:buf.readUInt16BE(i+7),n:buf[i+9]};break;}i+=2+buf.readUInt16BE(i+2);}
+  if(!info||info.n===4)return false;let idx=this.images.findIndex(m=>m.buf===buf);if(idx<0){this.images.push({buf,...info});idx=this.images.length-1;}
+  this.cur.imgs.includes(idx)||this.cur.imgs.push(idx);this.cur.ops.push(`q ${f2(w)} 0 0 ${f2(h)} ${f2(x)} ${f2(this.H-y-h)} cm /Im${idx} Do Q`);return true;}
+ toBuffer(){const objs=[];const add=b=>{objs.push(Buffer.isBuffer(b)?b:Buffer.from(b,'latin1'));return objs.length;};
+  add('<< /Type /Catalog /Pages 2 0 R >>');add('PLACEHOLDER');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+  const imgIds=this.images.map(m=>{const head=`<< /Type /XObject /Subtype /Image /Width ${m.w} /Height ${m.h} /ColorSpace /${m.n===1?'DeviceGray':'DeviceRGB'} /BitsPerComponent 8 /Filter /DCTDecode /Length ${m.buf.length} >>\nstream\n`;
+   return add(Buffer.concat([Buffer.from(head,'latin1'),m.buf,Buffer.from('\nendstream','latin1')]));});
+  const kids=[];for(const p of this.pages){const body=Buffer.from(p.ops.join('\n'),'latin1');const cid=add(Buffer.concat([Buffer.from(`<< /Length ${body.length} >>\nstream\n`,'latin1'),body,Buffer.from('\nendstream','latin1')]));
+   const xo=p.imgs.map(i=>`/Im${i} ${imgIds[i]} 0 R`).join(' ');kids.push(add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${this.W} ${this.H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << ${xo} >> >> /Contents ${cid} 0 R >>`));}
+  objs[1]=Buffer.from(`<< /Type /Pages /Count ${kids.length} /Kids [${kids.map(k=>k+' 0 R').join(' ')}] >>`,'latin1');
+  const parts=[Buffer.from('%PDF-1.4\n','latin1')];const offs=[];let pos=parts[0].length;
+  objs.forEach((o,i)=>{offs.push(pos);const b=Buffer.concat([Buffer.from(`${i+1} 0 obj\n`,'latin1'),o,Buffer.from('\nendobj\n','latin1')]);parts.push(b);pos+=b.length;});
+  let x=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+offs.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('');
+  x+=`trailer\n<< /Size ${objs.length+1} /Root 1 0 R >>\nstartxref\n${pos}\n%%EOF`;parts.push(Buffer.from(x,'latin1'));return Buffer.concat(parts);}
+}
+module.exports={Pdf};

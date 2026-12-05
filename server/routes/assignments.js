@@ -1,0 +1,20 @@
+const r=require('../services/router')(),db=require('../../database/pg'),audit=require('../services/audit'),{bad}=require('../middleware/errors'),{can}=require('../middleware/auth');
+r.post('/',can('classes.write'),async(req,res)=>{const{class_id,subject_id,teacher_id,coefficient,justification}=req.body||{};
+ const c=await db.get('SELECT * FROM classes WHERE id=? AND archived=0',class_id),s=await db.get("SELECT * FROM subjects WHERE id=? AND status='actif'",subject_id),t=await db.get('SELECT * FROM teachers WHERE id=? AND archived=0',teacher_id);
+ if(!c)throw bad('Classe introuvable ou archivée');if(!s)throw bad('Matière introuvable ou inactive');if(!t)throw bad('Enseignant introuvable ou archivé');
+ if(coefficient!=null&&coefficient!==''&&!(+coefficient>0))throw bad('Coefficient invalide (> 0)');
+ if(await db.get('SELECT 1 AS x FROM class_subjects WHERE class_id=? AND subject_id=? AND teacher_id=?',c.id,s.id,t.id))throw bad('Cet enseignant est déjà affecté à cette matière dans cette classe');
+ const others=(await db.get('SELECT COUNT(*) n FROM class_subjects WHERE class_id=? AND subject_id=? AND teacher_id!=?',c.id,s.id,t.id)).n;
+ if(others&&!justification?.trim())throw bad('Un autre enseignant enseigne déjà cette matière dans cette classe : indiquez une justification');
+ const id=await db.tx(async x=>{const i=await x.insert('INSERT INTO class_subjects(class_id,subject_id,teacher_id,coefficient) VALUES(?,?,?,?)',c.id,s.id,t.id,coefficient===''?null:coefficient??null);
+  await audit(x,req,'affectation','class_subjects',i,null,{class:c.name,subject:s.name,teacher:`${t.last_name} ${t.first_name}`,justification:justification??null});return i;});
+ res.status(201).json({id});});
+// Coefficient et volume horaire hebdomadaire propres à la classe (priment sur ceux de la matière)
+r.put('/:id',can('classes.write'),async(req,res)=>{const o=await db.get('SELECT * FROM class_subjects WHERE id=?',req.params.id);if(!o)throw bad('Affectation introuvable');const b=req.body||{};
+ const has=k=>Object.prototype.hasOwnProperty.call(b,k),num=(k,gt)=>{if(!has(k))return o[k];if(b[k]===null||b[k]==='')return null;if(!(gt?+b[k]>0:+b[k]>=0))throw bad(k==='coefficient'?'Coefficient invalide (> 0)':'Volume horaire invalide');return +b[k];};
+ const n={coefficient:num('coefficient',true),weekly_hours:num('weekly_hours',false)};
+ await db.tx(async x=>{await x.run('UPDATE class_subjects SET coefficient=?,weekly_hours=? WHERE id=?',n.coefficient,n.weekly_hours,o.id);await audit(x,req,'modification affectation','class_subjects',o.id,{coefficient:o.coefficient,weekly_hours:o.weekly_hours},n);});res.json({ok:true});});
+r.delete('/:id',can('classes.write'),async(req,res)=>{const a=await db.get('SELECT cs.*,c.name AS class,s.name AS subject FROM class_subjects cs JOIN classes c ON c.id=cs.class_id JOIN subjects s ON s.id=cs.subject_id WHERE cs.id=?',req.params.id);if(!a)throw bad('Affectation introuvable');
+ if(await db.get('SELECT 1 AS x FROM assessments WHERE class_id=? AND subject_id=? AND teacher_id=?',a.class_id,a.subject_id,a.teacher_id))throw bad('Impossible de retirer : des évaluations existent pour cet enseignant dans cette matière');
+ await db.tx(async x=>{await x.run('DELETE FROM class_subjects WHERE id=?',a.id);await audit(x,req,'retrait affectation','class_subjects',a.id,{class:a.class,subject:a.subject,teacher_id:a.teacher_id});});res.json({ok:true});});
+module.exports=r;

@@ -1,0 +1,40 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PGDATABASE:-school_manager}
+      POSTGRES_USER: ${PGUSER:-school_manager}
+      POSTGRES_PASSWORD: ${PGPASSWORD:?définissez PGPASSWORD dans .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  school:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports: ["3000:3000"]
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      PGHOST: postgres
+      PGPORT: 5432
+      PGUSER: ${PGUSER:-school_manager}
+      PGPASSWORD: ${PGPASSWORD:?définissez PGPASSWORD dans .env}
+      PGDATABASE: ${PGDATABASE:-school_manager}
+      PGSCHEMA: ${PGSCHEMA:-public}
+      PG_POOL_MAX: ${PG_POOL_MAX:-10}
+      JWT_SECRET: ${JWT_SECRET:?définissez JWT_SECRET dans .env}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      TRUST_PROXY: "1"
+    volumes:
+      - school-uploads:/app/uploads
+volumes:
+  postgres-data:
+  school-uploads:

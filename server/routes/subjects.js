@@ -1,0 +1,28 @@
+const r=require('../services/router')(),db=require('../../database/pg'),{isConstraint}=db,audit=require('../services/audit'),{bad}=require('../middleware/errors'),{can}=require('../middleware/auth');
+const chk=n=>{if(!n.code?.trim()||!n.name?.trim())throw bad('Code et nom requis');if(!(+n.coefficient>0))throw bad('Coefficient invalide (> 0)');if(n.weekly_hours!=null&&n.weekly_hours!==''&&!(+n.weekly_hours>=0))throw bad('Volume horaire invalide');};
+const dup=async f=>{try{return await f();}catch(e){if(isConstraint(e))throw bad('Ce code de matière existe déjà');throw e;}};
+r.get('/',can('classes.read'),async(req,res)=>res.json(await db.all("SELECT s.*,(SELECT COUNT(DISTINCT class_id) FROM class_subjects WHERE subject_id=s.id) classes_count,(SELECT COUNT(DISTINCT teacher_id) FROM class_subjects WHERE subject_id=s.id) teachers_count FROM subjects s WHERE status!='archivé' OR ?::text='1' ORDER BY s.name",req.query.archived?'1':'0')));
+r.get('/:id',can('classes.read'),async(req,res)=>{const s=await db.get('SELECT * FROM subjects WHERE id=?',req.params.id);if(!s)return res.status(404).json({error:'Matière introuvable'});
+ s.assignments=await db.all("SELECT cs.id,c.name AS class,y.label AS year,t.last_name||' '||t.first_name teacher FROM class_subjects cs JOIN classes c ON c.id=cs.class_id JOIN school_years y ON y.id=c.school_year_id LEFT JOIN teachers t ON t.id=cs.teacher_id WHERE cs.subject_id=? ORDER BY y.label DESC,c.name",s.id);res.json(s);});
+r.post('/',can('classes.write'),async(req,res)=>{const b={coefficient:1,...req.body};chk(b);
+ const id=await dup(()=>db.insert('INSERT INTO subjects(code,name,coefficient,level,weekly_hours) VALUES(?,?,?,?,?)',b.code.trim().toUpperCase(),b.name.trim(),+b.coefficient,b.level??null,b.weekly_hours===''?null:b.weekly_hours??null));
+ await audit(db,req,'création','subjects',id,null,b);res.status(201).json({id});});
+r.put('/:id',can('classes.write'),async(req,res)=>{const o=await db.get('SELECT * FROM subjects WHERE id=?',req.params.id);if(!o)throw bad('Matière introuvable');const n={...o,...req.body};chk(n);
+ await dup(()=>db.run('UPDATE subjects SET code=?,name=?,coefficient=?,level=?,weekly_hours=?,status=? WHERE id=?',n.code.trim().toUpperCase(),n.name.trim(),+n.coefficient,n.level??null,n.weekly_hours===''?null:n.weekly_hours??null,n.status||'actif',o.id));
+ await audit(db,req,'modification','subjects',o.id,o,n);res.json({ok:true});});
+r.delete('/:id',can('classes.write'),async(req,res)=>{const o=await db.get('SELECT * FROM subjects WHERE id=?',req.params.id);if(!o)throw bad('Matière introuvable');
+ await db.run("UPDATE subjects SET status='archivé' WHERE id=?",o.id);await audit(db,req,'archivage','subjects',o.id,{code:o.code});res.json({ok:true});});
+// Programmes : progression par matière (et niveau, période) ; volume horaire total à comparer au volume hebdomadaire
+const PST=['prévu','en cours','terminé'];
+const pchk=n=>{if(!n.title?.trim())throw bad('Intitulé requis');if(n.status&&!PST.includes(n.status))throw bad('Statut invalide');if(n.hours!=null&&n.hours!==''&&!(+n.hours>=0))throw bad('Volume horaire invalide');if(n.period!=null&&n.period!==''&&!(Number.isInteger(+n.period)&&+n.period>=1))throw bad('Période invalide');};
+r.get('/:id/programs',can('subjects.read'),async(req,res)=>{const s=await db.get('SELECT id,code,name,weekly_hours FROM subjects WHERE id=?',req.params.id);if(!s)return res.status(404).json({error:'Matière introuvable'});
+ const w=['subject_id=?'],p=[s.id];if(req.query.level){w.push('level=?');p.push(req.query.level);}if(req.query.period){w.push('period=?');p.push(+req.query.period);}
+ const items=await db.all(`SELECT * FROM subject_programs WHERE ${w.join(' AND ')} ORDER BY level NULLS LAST,period NULLS LAST,position,id`,...p);
+ const sum=k=>items.filter(i=>!k||i.status===k).reduce((a,i)=>a+(+i.hours||0),0);res.json({subject:s,items,total_hours:sum(),done_hours:sum('terminé'),progress:sum()?Math.round(sum('terminé')*1000/sum())/10:0});});
+r.post('/:id/programs',can('subjects.create'),async(req,res)=>{const b=req.body||{};if(!await db.get('SELECT 1 AS x FROM subjects WHERE id=?',req.params.id))throw bad('Matière introuvable');pchk(b);
+ const id=await db.tx(async t=>{const i=await t.insert('INSERT INTO subject_programs(subject_id,level,period,position,title,objectives,hours,status) VALUES(?,?,?,?,?,?,?,?)',req.params.id,b.level??null,b.period===''?null:b.period??null,b.position??0,b.title.trim(),b.objectives??null,b.hours===''?null:b.hours??null,b.status||'prévu');await audit(t,req,'ajout programme','subjects',+req.params.id,null,b);return i;});res.status(201).json({id});});
+r.put('/:id/programs/:pid',can('subjects.update'),async(req,res)=>{const o=await db.get('SELECT * FROM subject_programs WHERE id=? AND subject_id=?',req.params.pid,req.params.id);if(!o)throw bad('Élément de programme introuvable');const n={...o,...req.body};pchk(n);
+ await db.tx(async t=>{await t.run('UPDATE subject_programs SET level=?,period=?,position=?,title=?,objectives=?,hours=?,status=? WHERE id=?',n.level??null,n.period===''?null:n.period??null,n.position??0,n.title.trim(),n.objectives??null,n.hours===''?null:n.hours??null,n.status||'prévu',o.id);await audit(t,req,'modification programme','subjects',+req.params.id,o,n);});res.json({ok:true});});
+r.delete('/:id/programs/:pid',can('subjects.update'),async(req,res)=>{const o=await db.get('SELECT * FROM subject_programs WHERE id=? AND subject_id=?',req.params.pid,req.params.id);if(!o)throw bad('Élément de programme introuvable');
+ await db.tx(async t=>{await t.run('DELETE FROM subject_programs WHERE id=?',o.id);await audit(t,req,'retrait programme','subjects',+req.params.id,o,null);});res.json({ok:true});});
+module.exports=r;

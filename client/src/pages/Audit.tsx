@@ -1,0 +1,30 @@
+import {useEffect,useState,useCallback} from 'react';import {api} from '../api';import {Btn,Field,inp,Modal} from '../components/ui';import ExportMenu from '../components/ExportMenu';
+const show=(v:any)=>v==null?'—':typeof v==='object'?JSON.stringify(v):String(v);
+function Diff({o,n}:{o:any;n:any}){
+  const isObj=(x:any)=>x&&typeof x==='object'&&!Array.isArray(x);
+  if(!isObj(o)&&!isObj(n))return <div className="text-sm space-y-1"><div><span className="text-slate-500">Avant :</span> {show(o)}</div><div><span className="text-slate-500">Après :</span> {show(n)}</div></div>;
+  const keys=[...new Set([...Object.keys(isObj(o)?o:{}),...Object.keys(isObj(n)?n:{})])];
+  return <div className="overflow-x-auto"><table className="w-full text-sm"><thead className="text-left text-slate-500"><tr><th className="py-1 pr-3">Champ</th><th className="pr-3">Ancienne valeur</th><th>Nouvelle valeur</th></tr></thead>
+    <tbody>{keys.map(k=>{const a=isObj(o)?o[k]:undefined,b=isObj(n)?n[k]:undefined;const ch=show(a)!==show(b);return <tr key={k} className="border-t align-top"><td className="py-1.5 pr-3 font-medium">{k}</td><td className={`pr-3 break-words ${ch&&a!==undefined?'text-red-700':''}`}>{a===undefined?'—':show(a)}</td><td className={`break-words ${ch?'text-green-700 font-medium':''}`}>{b===undefined?'—':show(b)}</td></tr>;})}</tbody></table></div>;}
+const reload = () => window.location.reload();
+export default function Audit(){
+  const [f,setF]=useState({module:'',action:'',user_id:'',from:'',to:'',q:'',page:1});const [d,setD]=useState<any>({rows:[],total:0,size:30});const [meta,setMeta]=useState<any>({modules:[],actions:[],users:[]});const [sel,setSel]=useState<any>(null);const [err,setErr]=useState('');
+  useEffect(()=>{api('/audit/meta').then(setMeta).catch(e=>setErr(e.message));},[]);
+  const load=useCallback(()=>{const qs=Object.entries(f).filter(([,v])=>v!==''&&v!=null).map(([k,v])=>`${k}=${encodeURIComponent(String(v))}`).join('&');api('/audit?'+qs).then(r=>{setD(r);setErr('');}).catch(e=>setErr(e.message));},[f]);
+  useEffect(()=>{const t=setTimeout(load,250);return()=>clearTimeout(t);},[load]);
+  const set=(k:string)=>(e:any)=>setF({...f,[k]:e.target.value,page:1});const pages=Math.max(1,Math.ceil(d.total/(d.size||30)));
+  return <div className="space-y-4"><div className="grid grid-cols-2 lg:grid-cols-6 gap-2 items-end">
+    <Field l="Module"><select className={inp} value={f.module} onChange={set('module')}><option value="">Tous</option>{meta.modules.map((m:string)=><option key={m}>{m}</option>)}</select></Field>
+    <Field l="Action"><select className={inp} value={f.action} onChange={set('action')}><option value="">Toutes</option>{meta.actions.map((m:string)=><option key={m}>{m}</option>)}</select></Field>
+    <Field l="Utilisateur"><select className={inp} value={f.user_id} onChange={set('user_id')}><option value="">Tous</option>{meta.users.map((u:any)=><option key={u.id} value={u.id}>{u.username}</option>)}</select></Field>
+    <Field l="Du"><input type="date" className={inp} value={f.from} onChange={set('from')}/></Field><Field l="Au"><input type="date" className={inp} value={f.to} onChange={set('to')}/></Field>
+    <Field l="Recherche"><input className={inp} value={f.q} onChange={set('q')}/></Field></div>
+    <ExportMenu report="audit_log" params={{from:f.from||undefined,to:f.to||undefined}} label="Exporter le journal"/>
+    {err&&<p className="text-sm text-red-600">{err}</p>}
+    <div className="hidden md:block bg-white border rounded-xl overflow-x-auto"><table className="w-full text-sm"><thead className="bg-slate-50 text-left text-slate-500"><tr>{['Date et heure','Utilisateur','Action','Module','Élément',''].map(h=><th key={h} className="p-3 whitespace-nowrap">{h}</th>)}</tr></thead>
+      <tbody>{d.rows.map((r:any)=><tr key={r.id} className="border-t hover:bg-slate-50 cursor-pointer" onClick={()=>setSel(r)}><td className="p-3 whitespace-nowrap">{r.created_at.slice(0,19).replace('T',' ')}</td><td className="p-3">{r.username||(r.new_value?.username?`${r.new_value.username} (échec)`:'—')}</td><td className="p-3 font-medium">{r.action}</td><td className="p-3">{r.module}</td><td className="p-3">{r.entity_label||(r.entity_id?'#'+r.entity_id:'—')}</td><td className="p-3 text-right">👁</td></tr>)}</tbody></table></div>
+    <div className="md:hidden space-y-2">{d.rows.map((r:any)=><button key={r.id} onClick={()=>setSel(r)} className="w-full text-left bg-white border rounded-xl p-3"><div className="flex justify-between gap-2"><b className="text-sm">{r.action}</b><span className="text-xs text-slate-500 shrink-0">{r.created_at.slice(0,16).replace('T',' ')}</span></div><div className="text-xs text-slate-500">{r.module} · {r.username||'—'}{r.entity_label?` · ${r.entity_label}`:''}</div></button>)}</div>
+    {!d.rows.length&&<p className="text-sm text-slate-500">Aucune entrée.</p>}
+    <div className="flex items-center justify-between text-sm"><span>{d.total} entrée(s)</span><div className="flex items-center gap-2"><Btn kind="ghost" disabled={f.page<=1} onClick={()=>setF({...f,page:f.page-1})}>‹</Btn><span>{f.page}/{pages}</span><Btn kind="ghost" disabled={f.page>=pages} onClick={()=>setF({...f,page:f.page+1})}>›</Btn></div></div>
+    {sel&&<Modal t={`${sel.action} · ${sel.module}`} onClose={()=>setSel(null)}><div className="space-y-3 text-sm"><div className="grid grid-cols-2 gap-2"><div><span className="text-slate-500">Date :</span> {sel.created_at.slice(0,19).replace('T',' ')}</div><div><span className="text-slate-500">Utilisateur :</span> {sel.full_name||sel.username||'—'}</div><div><span className="text-slate-500">Élément :</span> {sel.entity_label||(sel.entity_id?'#'+sel.entity_id:'—')}</div><div><span className="text-slate-500">Adresse IP :</span> {sel.ip||'—'}</div></div>
+      {(sel.old_value!=null||sel.new_value!=null)?<Diff o={sel.old_value} n={sel.new_value}/>:<p className="text-slate-500">Aucune valeur enregistrée.</p>}<p className="text-xs text-slate-400">Entrée n° {sel.id} — le journal est en lecture seule.</p></div></Modal>}</div>;}

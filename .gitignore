@@ -1,0 +1,11 @@
+node_modules
+client/node_modules
+client/dist
+.env
+database/*.db
+database/*.db-*
+database/.secret
+uploads/*
+!uploads/.gitkeep
+backups/*
+!backups/.gitkeep

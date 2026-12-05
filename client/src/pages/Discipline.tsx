@@ -1,0 +1,25 @@
+import {useEffect,useState,useCallback} from 'react';import {api} from '../api';import type {Me} from '../App';import {Btn,Field,inp,Modal} from '../components/ui';
+export const TYPES=['observation','incident','sanction','avertissement','exclusion temporaire','récompense','félicitation'];
+export function DisciplineForm({studentId,onClose,onSaved}:{studentId?:number;onClose:()=>void;onSaved:()=>void}){
+  const [f,setF]=useState<any>({type:'observation',date:new Date().toISOString().slice(0,10),description:'',decision:''});const [q,setQ]=useState('');const [found,setFound]=useState<any[]>([]);const [stu,setStu]=useState<any>(null);const [err,setErr]=useState('');
+  useEffect(()=>{if(studentId||q.length<2){setFound([]);return;}const t=setTimeout(()=>api(`/students?q=${encodeURIComponent(q)}&size=6`).then(r=>setFound(r.rows)).catch(()=>{}),250);return()=>clearTimeout(t);},[q,studentId]);
+  const save=async()=>{setErr('');const sid=studentId||stu?.id;if(!sid)return setErr('Choisissez un élève.');if(f.description.trim().length<3)return setErr('Description requise.');
+    try{await api('/discipline',{method:'POST',body:{...f,student_id:sid}});onSaved();}catch(e:any){setErr(e.message);}};
+  return <Modal t="Événement disciplinaire" onClose={onClose}><div className="space-y-3">
+    {!studentId&&(stu?<div className="flex justify-between items-center text-sm border rounded-lg p-2"><span>{stu.last_name} {stu.first_name} · {stu.class_name||'—'}</span><button onClick={()=>setStu(null)}>✕</button></div>:<div><Field l="Élève (nom ou matricule)"><input className={inp} value={q} onChange={e=>setQ(e.target.value)}/></Field>{found.map(s=><button key={s.id} className="block w-full text-left p-2 text-sm border-b" onClick={()=>setStu(s)}>{s.last_name} {s.first_name} · {s.class_name||'—'}</button>)}</div>)}
+    <div className="grid sm:grid-cols-2 gap-3"><Field l="Type"><select className={inp} value={f.type} onChange={e=>setF({...f,type:e.target.value})}>{TYPES.map(t=><option key={t}>{t}</option>)}</select></Field><Field l="Date"><input type="date" max={new Date().toISOString().slice(0,10)} className={inp} value={f.date} onChange={e=>setF({...f,date:e.target.value})}/></Field></div>
+    <Field l="Description *"><textarea rows={3} maxLength={1000} className={inp} value={f.description} onChange={e=>setF({...f,description:e.target.value})}/></Field>
+    <Field l="Décision / suite donnée"><input className={inp} value={f.decision} onChange={e=>setF({...f,decision:e.target.value})}/></Field>
+    {f.type==='exclusion temporaire'&&<p className="text-xs text-amber-700">L'élève passera automatiquement au statut « suspendu » (modifiable depuis sa fiche).</p>}{err&&<p className="text-sm text-red-600">{err}</p>}</div>
+    <div className="flex gap-2 justify-end mt-4"><Btn kind="ghost" onClick={onClose}>Annuler</Btn><Btn onClick={save}>Enregistrer</Btn></div></Modal>;}
+const [open, setOpen] = useState(false);
+export default function Discipline({me}:{me:Me}){
+  const [type,setType]=useState('');const [page,setPage]=useState(1);const [d,setD]=useState<any>({rows:[],total:0,size:20});const [form,setForm]=useState(false);const [err,setErr]=useState('');
+  const load=useCallback(()=>{api(`/discipline?page=${page}${type?'&type='+encodeURIComponent(type):''}`).then(setD).catch(e=>setErr(e.message));},[page,type]);useEffect(()=>{load();},[load]);
+  const pages=Math.max(1,Math.ceil(d.total/d.size));
+  return <div className="space-y-4"><div className="flex flex-wrap gap-2 items-end"><div className="w-full sm:w-56"><Field l="Type"><select className={inp} value={type} onChange={e=>{setType(e.target.value);setPage(1);}}><option value="">Tous</option>{TYPES.map(t=><option key={t}>{t}</option>)}</select></Field></div>{me.perms.includes('discipline.write')&&<Btn onClick={()=>setForm(true)}>+ Nouvel événement</Btn>}</div>
+    {err&&<p className="text-sm text-red-600">{err}</p>}
+    <div className="space-y-2">{d.rows.map((x:any)=><div key={x.id} className="bg-white border rounded-xl p-3 text-sm"><div className="flex justify-between gap-2"><a className="text-blue-700 font-medium" href={`#/students/${x.student_id}`}>{x.last_name} {x.first_name}</a><span className="text-slate-500 shrink-0">{x.date}</span></div><div className="text-xs text-slate-500">{x.class_name||'—'} · <b>{x.type}</b>{x.responsible?` · ${x.responsible}`:''}</div><div className="mt-1">{x.description}</div>{x.decision&&<div className="text-slate-500">Décision : {x.decision}</div>}</div>)}</div>
+    {!d.rows.length&&<p className="text-sm text-slate-500">Aucun événement.</p>}
+    <div className="flex items-center justify-between text-sm"><span>{d.total} événement(s)</span><div className="flex items-center gap-2"><Btn kind="ghost" disabled={page<=1} onClick={()=>setPage(page-1)}>‹</Btn><span>{page}/{pages}</span><Btn kind="ghost" disabled={page>=pages} onClick={()=>setPage(page+1)}>›</Btn></div></div>
+    {form&&<DisciplineForm onClose={()=>setForm(false)} onSaved={()=>{setForm(false);load();}}/>}</div>;}

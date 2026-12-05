@@ -1,0 +1,47 @@
+{
+ "name": "school-manager-pro",
+ "version": "0.69.0",
+ "private": true,
+ "scripts": {
+  "db:init": "node database/init.pg.js",
+  "db:migrate": "node database/migrate.pg.js",
+  "test": "node scripts/run-tests.js",
+  "test:superadmin": "node tests/platform-calc.test.js && node tests/superadmin-ext.test.js && node tests/quota.test.js",
+  "test:migrations": "node tests/migrations.pg.test.js",
+  "routes:map": "node scripts/route-map.js",
+  "routes:check": "node scripts/route-map.js --check",
+  "verify": "npm run test:pg-unit && npm run test:profiles && npm run test:timetable",
+  "db:seed": "node database/seed.pg.js",
+  "start": "node server/index.js",
+  "dev": "node --watch server/index.js",
+  "build": "cd client && npm install && npm run build",
+  "start:prod": "set NODE_ENV=production&& node server/index.js",
+  "check": "node scripts/check.js",
+  "db:seed:large": "node database/seed-large.pg.js",
+  "db:init:pg": "node database/init.pg.js",
+  "db:migrate:pg": "node database/migrate.pg.js",
+  "test:pg-unit": "node tests/pg-layer.test.js && node tests/migrations.pg.test.js && node tests/init.pg.test.js && node tests/seed.pg.test.js && node tests/routes.pg.test.js && node tests/p4n-safety.test.js && node tests/p4o-pg-only.test.js && node tests/backup.pg.test.js",
+  "test:pg": "node tests/pg-live.test.js",
+  "test:timetable": "node tests/timetable-engine.test.js && node tests/attendance-alerts.test.js && node tests/grading.test.js && node tests/finance-calc.test.js && node tests/logistics.test.js && node tests/direction.test.js && node tests/realtime.test.js && node tests/files.test.js && node tests/attachments-upload.test.js && node tests/lms-calc.test.js && node tests/lms-routes.test.js && node tests/library-calc.test.js && node tests/library-routes.test.js && node tests/hr-calc.test.js && node tests/hr-routes.test.js && node tests/services-calc.test.js && node tests/services-routes.test.js && node tests/branding-calc.test.js && node tests/banner-routes.test.js",
+  "test:platform": "node tests/platform-live.test.js && node tests/superadmin-http.test.js && node tests/multitenant-e2e.test.js && node tests/smoke-get.test.js && node tests/profiles-e2e.test.js && node tests/setup-e2e.test.js && node tests/rolechanges-e2e.test.js && node tests/students-e2e.test.js && node tests/timetable-e2e.test.js && node tests/attendance-e2e.test.js && node tests/grades-e2e.test.js && node tests/finance-e2e.test.js && node tests/logistics-e2e.test.js && node tests/messaging-e2e.test.js && node tests/messaging-files-e2e.test.js && node tests/lms-e2e.test.js && node tests/library-e2e.test.js && node tests/hr-e2e.test.js && node tests/services-e2e.test.js",
+  "superadmin:create": "node scripts/create-superadmin.js",
+  "db:preflight": "node scripts/pg-preflight.js",
+  "db:seed:pg": "node database/seed.pg.js",
+  "db:seed:large:pg": "node database/seed-large.pg.js",
+  "test:profiles": "node tests/profiles.test.js",
+  "test:p4n-safety": "node tests/p4n-safety.test.js",
+  "test:lms": "node tests/lms-calc.test.js && node tests/lms-routes.test.js",
+  "test:library": "node tests/library-calc.test.js && node tests/library-routes.test.js",
+  "test:hr": "node tests/hr-calc.test.js && node tests/hr-routes.test.js",
+  "test:services": "node tests/services-calc.test.js && node tests/services-routes.test.js",
+  "test:banner": "node tests/branding-calc.test.js && node tests/banner-routes.test.js"
+ },
+ "dependencies": {
+  "express": "^4.19.2",
+  "pg": "^8.13.0",
+  "qrcode": "^1.5.4"
+ },
+ "engines": {
+  "node": ">=20"
+ }
+}

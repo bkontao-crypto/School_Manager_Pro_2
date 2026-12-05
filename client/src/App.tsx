@@ -1,0 +1,50 @@
+import {useEffect,useState,lazy,Suspense} from 'react';import {api,hasToken,setToken} from './api';
+const Account=lazy(()=>import('./pages/Account'));const Messages=lazy(()=>import('./pages/Messages'));
+const Students=lazy(()=>import('./pages/Students'));const StudentProfile=lazy(()=>import('./pages/StudentProfile'));const Classes=lazy(()=>import('./pages/Classes'));const ClassDetail=lazy(()=>import('./pages/ClassDetail'));const Teachers=lazy(()=>import('./pages/Teachers'));const TeacherProfile=lazy(()=>import('./pages/TeacherProfile'));const Subjects=lazy(()=>import('./pages/Subjects'));const Grades=lazy(()=>import('./pages/Grades'));const Bulletins=lazy(()=>import('./pages/Bulletins'));const Settings=lazy(()=>import('./pages/Settings'));const Attendance=lazy(()=>import('./pages/Attendance'));const Discipline=lazy(()=>import('./pages/Discipline'));const Parents=lazy(()=>import('./pages/Parents'));const ParentProfile=lazy(()=>import('./pages/ParentProfile'));const Finance=lazy(()=>import('./pages/Finance'));const Reports=lazy(()=>import('./pages/Reports'));const Audit=lazy(()=>import('./pages/Audit'));const Backups=lazy(()=>import('./pages/Backups'));import Login from './pages/Login';import Superadmin from './pages/Superadmin';import Layout from './components/Layout';const Dashboard=lazy(()=>import('./pages/Dashboard'));const Timetable=lazy(()=>import('./pages/Timetable'));const Stock=lazy(()=>import('./pages/Stock'));const Lms=lazy(()=>import('./pages/Lms'));const Library=lazy(()=>import('./pages/Library'));const Transport=lazy(()=>import('./pages/Transport'));const Equipment=lazy(()=>import('./pages/Equipment'));const Hr=lazy(()=>import('./pages/Hr'));const Canteen=lazy(()=>import('./pages/Canteen'));const Tickets=lazy(()=>import('./pages/Tickets'));const Meetings=lazy(()=>import('./pages/Meetings'));
+export type Me={id:number;full_name:string;role:string;parent_id?:number|null;perms:string[]};
+const useHash=()=>{const [h,setH]=useState(location.hash||'#/');useEffect(()=>{const f=()=>setH(location.hash||'#/');addEventListener('hashchange',f);return()=>removeEventListener('hashchange',f);},[]);return h;};
+export default function App(){const hash=useHash();
+  const [me,setMe]=useState<Me|null>(null);const [ready,setReady]=useState(!hasToken());
+  useEffect(()=>{if(hasToken() && !hash.startsWith('#/superadmin'))api<Me>('/auth/me').then(setMe).catch(()=>setToken('')).finally(()=>setReady(true)); else setReady(true);},[hash]);
+  if(!ready)return <div className="p-8">Chargement…</div>;
+  if(hash.startsWith('#/superadmin'))return <Superadmin/>;
+  if(!me)return <Login onLogin={setMe}/>;
+  const logout=async()=>{await api('/auth/logout',{method:'POST'}).catch(()=>{});setToken('');setMe(null);};
+  return <Layout me={me} onLogout={logout}><Suspense fallback={<p className="p-4 text-slate-500">Chargement…</p>}>{page(hash,me)}</Suspense></Layout>;}
+
+function page(h:string,me:Me){
+  const m=h.match(/^#\/students\/(\d+)/);
+  if(m)return <StudentProfile id={+m[1]} me={me}/>;
+  if(h.startsWith('#/grades')&&me.perms.includes('grades.read')&&me.role!=='parent')return <Grades me={me}/>;
+  if(h.startsWith('#/bulletins')&&me.perms.includes('bulletins.generate'))return <Bulletins me={me}/>;
+  if(h.startsWith('#/settings')&&me.perms.includes('users.manage'))return <Settings/>;
+  if(h.startsWith('#/attendance')&&me.perms.includes('attendance.write'))return <Attendance/>;
+  if(h.startsWith('#/discipline')&&me.perms.includes('discipline.read')&&me.role!=='parent')return <Discipline me={me}/>;
+  if(me.role==='parent'&&me.parent_id&&(h==='#/'||h===''))return <ParentProfile id={me.parent_id} me={me}/>;
+  const pm=h.match(/^#\/parents\/(\d+)/);if(pm&&(me.perms.includes('parents.read')||me.parent_id===+pm[1]))return <ParentProfile id={+pm[1]} me={me}/>;
+  if(h.startsWith('#/parents')&&me.perms.includes('parents.read')&&me.role!=='parent')return <Parents me={me}/>;
+  if(h.startsWith('#/finance')&&me.perms.includes('finance.read')&&me.role!=='parent')return <Finance me={me}/>;
+  if(h.startsWith('#/reports')&&me.perms.includes('reports.read')&&me.role!=='parent')return <Reports/>;
+  if(h.startsWith('#/audit')&&me.perms.includes('audit.read'))return <Audit/>;
+  if(h.startsWith('#/backups')&&me.perms.includes('backup.manage'))return <Backups/>;
+  const mg=h.match(/^#\/messages(?:\/(\d+))?$/);if(mg&&me.perms.includes('messaging.read'))return <Messages me={me} openId={mg[1]?+mg[1]:null}/>;
+  if(h.startsWith('#/account'))return <Account me={me}/>;
+  const tm=h.match(/^#\/teachers\/(\d+)/);if(tm&&me.perms.includes('teachers.read'))return <TeacherProfile id={+tm[1]} me={me}/>;
+  if(h.startsWith('#/teachers')&&me.perms.includes('teachers.read'))return <Teachers me={me}/>;
+  if(h.startsWith('#/subjects')&&me.perms.includes('classes.read'))return <Subjects me={me}/>;
+  const c=h.match(/^#\/classes\/(\d+)/);if(c&&me.perms.includes('classes.read'))return <ClassDetail id={+c[1]} me={me}/>;
+  if(h.startsWith('#/classes')&&me.perms.includes('classes.read'))return <Classes me={me}/>;
+  if(h.startsWith('#/timetable')&&me.perms.includes('timetable.read'))return <Timetable/>;
+  if(h.startsWith('#/stock')&&me.perms.includes('stock.read'))return <Stock/>;
+  if(h.startsWith('#/lms')&&me.perms.includes('lms_courses.read'))return <Lms/>;
+  if(h.startsWith('#/library')&&me.perms.includes('library.read'))return <Library/>;
+  if(h.startsWith('#/transport')&&me.perms.includes('transport.read'))return <Transport/>;
+  if(h.startsWith('#/equipment')&&me.perms.includes('equipment.read'))return <Equipment/>;
+  if(h.startsWith('#/hr')&&me.perms.includes('hr.read'))return <Hr/>;
+  if(h.startsWith('#/canteen')&&me.perms.includes('canteen.read'))return <Canteen/>;
+  if(h.startsWith('#/tickets')&&me.perms.includes('tickets.read'))return <Tickets/>;
+  if(h.startsWith('#/meetings')&&me.perms.includes('meetings.read'))return <Meetings/>;
+  if(h.startsWith('#/students')&&me.perms.includes('students.read'))return <Students me={me}/>;
+  if(me.perms.includes('dashboard.read'))return <Dashboard me={me}/>;
+  if(me.perms.includes('students.read'))return <Students me={me}/>;
+  return <p>Bienvenue, {me.full_name}.</p>;}

@@ -1,0 +1,35 @@
+import {useEffect,useState,useCallback} from 'react';import {api,fcfa,openFile} from '../api';import type {Me} from '../App';import {Badge,Btn,Field,inp,Modal} from '../components/ui';import {ParentForm} from './Parents';
+const reload = () => window.location.reload();
+export default function ParentProfile({id,me}:{id:number;me:Me}){
+  const [p,setP]=useState<any>(null);const [err,setErr]=useState('');const [edit,setEdit]=useState<any>(null);const [lk,setLk]=useState<any>(null);const [acc,setAcc]=useState<any>(null);const [arch,setArch]=useState(false);
+  const w=me.perms.includes('parents.write'),own=me.role==='parent';
+  const load=useCallback(()=>{api(`/parents/${id}`).then(setP).catch(e=>setErr(e.message));},[id]);useEffect(()=>{load();},[load]);
+  if(err&&!p)return <p className="text-red-600">{err}</p>;if(!p)return <p>Chargement…</p>;
+  const act=async(f:()=>Promise<any>)=>{try{await f();setErr('');load();}catch(e:any){setErr(e.message);}};
+  const search=async(q:string)=>setLk({...lk,q,found:q.length>=2?(await api(`/students?q=${encodeURIComponent(q)}&size=6`)).rows:[]});
+  const doArch=async()=>{try{await api(`/parents/${id}`,{method:'DELETE'});location.hash='#/parents';}catch(e:any){setErr(e.message);setArch(false);}};
+  return <div className="space-y-4">{!own&&<a href="#/parents" className="back text-blue-700 text-sm">‹ Retour aux parents</a>}
+    <div className="bg-white border rounded-xl p-4 flex flex-wrap gap-3 items-center"><div className="flex-1 min-w-[200px]"><button onClick={reload} className="text-sm bg-slate-700 text-white px-3 py-1 rounded mb-4">Actualiser</button><h1 className="text-lg font-bold">{p.last_name.toUpperCase()} {p.first_name}</h1>
+      <div className="text-sm text-slate-500">{[p.phone,p.phone2,p.email].filter(Boolean).join(' · ')||'Pas de contact'}</div><div className="text-sm text-slate-500">{[p.profession,p.address].filter(Boolean).join(' · ')}</div>
+      {p.account&&<div className="text-xs mt-1">Compte : <b>{p.account.username}</b> {p.account.active?'':'(désactivé)'}</div>}</div>
+      {w&&<div className="flex flex-wrap gap-2"><Btn kind="ghost" onClick={()=>setEdit(p)}>✏️ Modifier</Btn><Btn kind="ghost" onClick={()=>setLk({q:'',found:[],relation:'père'})}>+ Lier un enfant</Btn>{me.perms.includes('users.manage')&&!p.account&&<Btn kind="ghost" onClick={()=>setAcc({username:'',password:''})}>Créer un compte</Btn>}<Btn kind="ghost" onClick={()=>setArch(true)}>🗑 Archiver</Btn></div>}</div>
+    {err&&<p className="text-sm text-red-600">{err}</p>}
+    {p.totals&&<div className="grid grid-cols-3 gap-3">{[['Total dû',p.totals.total],['Payé',p.totals.paid],['Reste à payer',p.totals.balance]].map(([l,v])=><div key={l as string} className="bg-white border rounded-xl p-3"><div className="text-xs text-slate-500">{l}</div><div className={`font-bold text-sm sm:text-base ${l==='Reste à payer'&&(v as number)>0?'text-red-600':''}`}>{fcfa(v as number)}</div></div>)}</div>}
+    <h2 className="font-semibold">Enfants ({p.children.length})</h2>
+    <div className="grid lg:grid-cols-2 gap-3">{p.children.map((c:any)=><div key={c.id} className="bg-white border rounded-xl p-4 space-y-2">
+      <div className="flex justify-between items-start gap-2"><div><a className="font-semibold text-blue-700" href={`#/students/${c.id}`}>{c.last_name} {c.first_name}</a><div className="text-xs text-slate-500">{c.matricule} · {c.class_name||'Sans classe'} · {c.relation}</div></div><Badge s={c.status}/></div>
+      <div className="grid grid-cols-2 gap-2 text-sm">
+        {c.results!==undefined&&<div className="border rounded-lg p-2"><div className="text-xs text-slate-500">Moyenne</div><b>{c.results?.average??'—'}</b>{c.results?.rank&&<span className="text-slate-400"> · rang {c.results.rank}/{c.results.ranked}</span>}</div>}
+        {c.attendance&&<div className="border rounded-lg p-2"><div className="text-xs text-slate-500">Présence</div><b>{c.attendance.rate==null?'—':c.attendance.rate+' %'}</b><span className="text-slate-400"> · {c.attendance.absences} abs., {c.attendance.late} ret.</span></div>}
+        {c.discipline&&<div className="border rounded-lg p-2"><div className="text-xs text-slate-500">Conduite</div><b>{c.discipline.positive}</b> <span className="text-slate-400">éloges</span> · <b className={c.discipline.negative?'text-red-600':''}>{c.discipline.negative}</b> <span className="text-slate-400">sanctions</span></div>}
+        {c.finance&&<div className="border rounded-lg p-2"><div className="text-xs text-slate-500">Solde scolarité</div><b className={c.finance.balance>0?'text-red-600':'text-green-700'}>{fcfa(c.finance.balance)}</b></div>}</div>
+      {c.bulletins?.length>0&&<div className="flex flex-wrap gap-2">{c.bulletins.map((b:any)=><button key={b.id} className="text-xs border rounded-lg px-2 py-1.5" onClick={()=>openFile(`/bulletins/file/${b.id}`,`bulletin-${c.matricule}-${b.period}.pdf`).catch(e=>setErr(e.message))}>📄 {b.period===0?'Annuel':'P'+b.period}</button>)}</div>}
+      {w&&<button className="text-red-600 text-xs" onClick={()=>act(()=>api(`/parents/${id}/children/${c.id}`,{method:'DELETE'}))}>Retirer le lien</button>}</div>)}</div>
+    {!p.children.length&&<p className="text-sm text-slate-500">Aucun enfant lié.</p>}
+    {edit&&<ParentForm init={edit} onClose={()=>setEdit(null)} onSaved={()=>{setEdit(null);load();}}/>}
+    {lk&&<Modal t="Lier un enfant" onClose={()=>setLk(null)}><div className="space-y-3"><Field l="Rechercher l'élève (nom, matricule)"><input className={inp} value={lk.q} onChange={e=>search(e.target.value)}/></Field>
+      <Field l="Lien avec l'élève"><select className={inp} value={lk.relation} onChange={e=>setLk({...lk,relation:e.target.value})}>{['père','mère','tuteur','autre'].map(x=><option key={x}>{x}</option>)}</select></Field>
+      {lk.found.map((s:any)=><button key={s.id} className="block w-full text-left p-2 border-b text-sm" onClick={()=>{setLk(null);act(()=>api(`/parents/${id}/children`,{method:'POST',body:{student_id:s.id,relation:lk.relation}}));}}>{s.last_name} {s.first_name} · {s.class_name||'—'}</button>)}</div></Modal>}
+    {acc&&<Modal t="Créer un compte parent" onClose={()=>setAcc(null)}><div className="space-y-3"><Field l="Identifiant"><input className={inp} value={acc.username} onChange={e=>setAcc({...acc,username:e.target.value})}/></Field><Field l="Mot de passe (8 caractères min.)"><input type="password" className={inp} value={acc.password} onChange={e=>setAcc({...acc,password:e.target.value})}/></Field></div>
+      <div className="flex gap-2 justify-end mt-4"><Btn kind="ghost" onClick={()=>setAcc(null)}>Annuler</Btn><Btn onClick={()=>act(async()=>{await api(`/parents/${id}/account`,{method:'POST',body:acc});setAcc(null);})}>Créer</Btn></div></Modal>}
+    {arch&&<Modal t="Archiver ce parent ?" onClose={()=>setArch(false)}><p className="text-sm mb-4">Son compte sera désactivé. L'archivage est refusé tant que des enfants sont liés.</p><div className="flex gap-2 justify-end"><Btn kind="ghost" onClick={()=>setArch(false)}>Annuler</Btn><Btn kind="danger" onClick={doArch}>Archiver</Btn></div></Modal>}</div>;}

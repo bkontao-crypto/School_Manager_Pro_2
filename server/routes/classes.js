@@ -1,0 +1,28 @@
+const {scopeOf}=require('../services/access');
+const r=require('../services/router')(),db=require('../../database/pg'),{isConstraint}=db,audit=require('../services/audit'),{bad}=require('../middleware/errors'),{can}=require('../middleware/auth'),{enroll}=require('../services/enrollment');
+const EFF='(SELECT COUNT(*) FROM enrollments e WHERE e.class_id=c.id AND e.active=1)';
+r.get('/',can('classes.read'),async(req,res)=>{const all=req.query.year_id==='all';let y=null;if(!all){const cur=await db.get('SELECT id FROM school_years WHERE is_current=1');y=+req.query.year_id||cur?.id||-1;}
+ res.json(await db.all(`SELECT c.*,${EFF} effectif,y.label AS year_label,y.period_mode,t.last_name||' '||t.first_name AS teacher FROM classes c JOIN school_years y ON y.id=c.school_year_id LEFT JOIN teachers t ON t.id=c.main_teacher_id WHERE c.archived=0 ${all?'':'AND c.school_year_id=?'} ORDER BY y.label DESC,c.name`,...(all?[]:[y])));});
+r.get('/:id',can('classes.read'),async(req,res)=>{const c=await db.get(`SELECT c.*,${EFF} effectif,y.label AS year_label,y.period_mode,t.last_name||' '||t.first_name AS teacher FROM classes c JOIN school_years y ON y.id=c.school_year_id LEFT JOIN teachers t ON t.id=c.main_teacher_id WHERE c.id=?`,req.params.id);
+ if(!c)return res.status(404).json({error:'Classe introuvable'});
+ if(scopeOf(req.user)==='teacher'&&!await db.get('SELECT 1 AS x FROM classes WHERE id=? AND main_teacher_id=? UNION SELECT 1 AS x FROM class_subjects WHERE class_id=? AND teacher_id=?',c.id,req.user.teacher_id??-1,c.id,req.user.teacher_id??-1))return res.status(403).json({error:'Accès refusé'});
+ c.students=await db.all("SELECT s.id,s.matricule,s.last_name,s.first_name,s.sex,s.status FROM enrollments e JOIN students s ON s.id=e.student_id WHERE e.class_id=? AND e.active=1 ORDER BY s.last_name,s.first_name",c.id);
+ c.history=await db.all("SELECT e.id,e.type,e.enrolled_at,e.active,e.decision,s.last_name,s.first_name,s.id AS student_id FROM enrollments e JOIN students s ON s.id=e.student_id WHERE e.class_id=? ORDER BY e.id DESC LIMIT 200",c.id);
+ c.subjects=await db.all("SELECT cs.id,sb.name AS subject,t.last_name||' '||t.first_name AS teacher FROM class_subjects cs JOIN subjects sb ON sb.id=cs.subject_id LEFT JOIN teachers t ON t.id=cs.teacher_id WHERE cs.class_id=?",c.id);res.json(c);});
+const check=async(b,o={})=>{const n={...o,...b};if(!n.name?.trim()||!n.level?.trim())throw bad('Nom et niveau requis');if(!(+n.capacity>0))throw bad('Capacité invalide (> 0)');
+ if(n.main_teacher_id&&!await db.get('SELECT 1 AS x FROM teachers WHERE id=? AND archived=0',n.main_teacher_id))throw bad('Enseignant introuvable');return n;};
+const dup=async fn=>{try{return await fn();}catch(e){if(isConstraint(e))throw bad('Une classe portant ce nom existe déjà pour cette année');throw e;}};
+r.post('/',can('classes.write'),require('../middleware/quota').enforceQuota('classes'),async(req,res)=>{const b=req.body||{},n=await check(b,{capacity:40});let y=b.school_year_id;if(!y)y=(await db.get('SELECT id FROM school_years WHERE is_current=1'))?.id;
+ if(!y||!await db.get('SELECT 1 AS x FROM school_years WHERE id=?',y))throw bad('Année scolaire invalide');
+ const id=await dup(()=>db.tx(async t=>{const id=await t.insert('INSERT INTO classes(school_year_id,name,level,series,room,capacity,main_teacher_id) VALUES(?,?,?,?,?,?,?)',y,n.name.trim(),n.level.trim(),n.series??null,n.room??null,+n.capacity,n.main_teacher_id??null);await audit(t,req,'création','classes',id,null,n);return id;}));res.status(201).json({id});});
+r.put('/:id',can('classes.write'),async(req,res)=>{const o=await db.get('SELECT * FROM classes WHERE id=?',req.params.id);if(!o)throw bad('Classe introuvable');const n=await check(req.body||{},o);
+ const eff=await db.get('SELECT COUNT(*) n FROM enrollments WHERE class_id=? AND active=1',o.id);if(+n.capacity<eff.n)throw bad(`Capacité inférieure à l'effectif actuel (${eff.n})`);
+ await dup(()=>db.tx(async t=>{await t.run('UPDATE classes SET name=?,level=?,series=?,room=?,capacity=?,main_teacher_id=?,status=? WHERE id=?',n.name.trim(),n.level.trim(),n.series??null,n.room??null,+n.capacity,n.main_teacher_id??null,n.status||o.status,o.id);await audit(t,req,'modification','classes',o.id,o,n);}));res.json({ok:true});});
+r.delete('/:id',can('classes.write'),async(req,res)=>{const o=await db.get('SELECT * FROM classes WHERE id=?',req.params.id);if(!o)throw bad('Classe introuvable');
+ const eff=await db.get('SELECT COUNT(*) n FROM enrollments WHERE class_id=? AND active=1',o.id);if(+eff.n>0)throw bad(`Impossible d'archiver : ${eff.n} élève(s) inscrit(s). Transférez-les d'abord.`);
+ await db.tx(async t=>{await t.run("UPDATE classes SET archived=1,status='archivé' WHERE id=?",o.id);await audit(t,req,'archivage','classes',o.id,{name:o.name});});res.json({ok:true});});
+r.post('/:id/promote',can('classes.write'),async(req,res)=>{const{target_class_id,decision='passage'}=req.body||{};const a=await db.get('SELECT * FROM classes WHERE id=?',req.params.id),b=await db.get('SELECT * FROM classes WHERE id=?',target_class_id);
+ if(!a||!b)throw bad('Classe source ou cible introuvable');if(a.school_year_id===b.school_year_id)throw bad('La classe cible doit appartenir à une autre année scolaire');
+ const ids=await db.all("SELECT s.id,s.last_name,s.first_name FROM enrollments e JOIN students s ON s.id=e.student_id WHERE e.class_id=? AND e.active=1 AND s.status='actif'",a.id);const done=[],failed=[];
+ await db.tx(async t=>{for(const s of ids){try{await enroll(t,req,{student_id:s.id,class_id:b.id,type:'réinscription',decision});done.push(s.id);}catch(e){failed.push({student:`${s.last_name} ${s.first_name}`,error:e.message});}}});res.json({done:done.length,failed});});
+module.exports=r;

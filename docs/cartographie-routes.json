@@ -1,0 +1,7529 @@
+[
+ {
+  "method": "PUT",
+  "path": "/api/ai/alerts-enabled",
+  "file": "ai.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/ai/insights",
+  "file": "ai.js",
+  "guards": [
+   "dashboard.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "dashboard.read"
+  ],
+  "mapped": [
+   {
+    "code": "dashboard.read",
+    "module": "tableau_de_bord",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/ai/suggest",
+  "file": "ai.js",
+  "guards": [
+   "dashboard.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "dashboard.read"
+  ],
+  "mapped": [
+   {
+    "code": "dashboard.read",
+    "module": "tableau_de_bord",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/attendance/alerts",
+  "file": "attendance-extras.js",
+  "guards": [
+   "attendance.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "attendance.read"
+  ],
+  "mapped": [
+   {
+    "code": "attendance.read",
+    "module": "presence",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/attendance/alerts/dispatch",
+  "file": "attendance-extras.js",
+  "guards": [
+   "attendance.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "attendance.write"
+  ],
+  "mapped": [
+   {
+    "code": "attendance.write",
+    "module": "presence",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/attendance/class/:id",
+  "file": "attendance.js",
+  "guards": [
+   "attendance.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "attendance.read"
+  ],
+  "mapped": [
+   {
+    "code": "attendance.read",
+    "module": "presence",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/attendance/class/:id",
+  "file": "attendance.js",
+  "guards": [
+   "attendance.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "attendance.write"
+  ],
+  "mapped": [
+   {
+    "code": "attendance.write",
+    "module": "presence",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/attendance/class/:id/summary",
+  "file": "attendance.js",
+  "guards": [
+   "attendance.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "attendance.read"
+  ],
+  "mapped": [
+   {
+    "code": "attendance.read",
+    "module": "presence",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/attendance/justifications",
+  "file": "attendance-extras.js",
+  "guards": [
+   "justifications.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "justifications.read"
+  ],
+  "mapped": [
+   {
+    "code": "justifications.read",
+    "module": "justifications",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/attendance/justifications",
+  "file": "attendance-extras.js",
+  "guards": [
+   "justifications.create"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "justifications.create"
+  ],
+  "mapped": [
+   {
+    "code": "justifications.create",
+    "module": "justifications",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/attendance/justifications/:id/decision",
+  "file": "attendance-extras.js",
+  "guards": [
+   "justifications.validate"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "justifications.validate"
+  ],
+  "mapped": [
+   {
+    "code": "justifications.validate",
+    "module": "justifications",
+    "action": "validate"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/attendance/session",
+  "file": "attendance-extras.js",
+  "guards": [
+   "attendance.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "attendance.read"
+  ],
+  "mapped": [
+   {
+    "code": "attendance.read",
+    "module": "presence",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/attendance/session",
+  "file": "attendance-extras.js",
+  "guards": [
+   "attendance.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "attendance.write"
+  ],
+  "mapped": [
+   {
+    "code": "attendance.write",
+    "module": "presence",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/attendance/student/:id",
+  "file": "attendance.js",
+  "guards": [
+   "attendance.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "attendance.read"
+  ],
+  "mapped": [
+   {
+    "code": "attendance.read",
+    "module": "presence",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/audit",
+  "file": "admin.js",
+  "guards": [
+   "audit.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "audit.read"
+  ],
+  "mapped": [
+   {
+    "code": "audit.read",
+    "module": "audit",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/audit/:id",
+  "file": "admin.js",
+  "guards": [
+   "audit.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "audit.read"
+  ],
+  "mapped": [
+   {
+    "code": "audit.read",
+    "module": "audit",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/audit/meta",
+  "file": "admin.js",
+  "guards": [
+   "audit.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "audit.read"
+  ],
+  "mapped": [
+   {
+    "code": "audit.read",
+    "module": "audit",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/login",
+  "file": "auth.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": true,
+  "codes": [],
+  "mapped": [],
+  "status": "publique"
+ },
+ {
+  "method": "POST",
+  "path": "/api/auth/logout",
+  "file": "auth.js",
+  "guards": [],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [],
+  "mapped": [],
+  "status": "contrôle interne"
+ },
+ {
+  "method": "GET",
+  "path": "/api/auth/me",
+  "file": "auth.js",
+  "guards": [],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [],
+  "mapped": [],
+  "status": "contrôle interne"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/auth/password",
+  "file": "auth.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [],
+  "mapped": [],
+  "status": "authentifié seul (par conception) : change le mot de passe du compte connecté (vérifie l'ancien mot de passe)"
+ },
+ {
+  "method": "GET",
+  "path": "/api/backups",
+  "file": "backups.js",
+  "guards": [
+   "backup.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "backup.manage"
+  ],
+  "mapped": [
+   {
+    "code": "backup.manage",
+    "module": "sauvegarde",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/backups",
+  "file": "backups.js",
+  "guards": [
+   "backup.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "backup.manage"
+  ],
+  "mapped": [
+   {
+    "code": "backup.manage",
+    "module": "sauvegarde",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/backups/:id/download",
+  "file": "backups.js",
+  "guards": [
+   "backup.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "backup.manage"
+  ],
+  "mapped": [
+   {
+    "code": "backup.manage",
+    "module": "sauvegarde",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/backups/:id/restore",
+  "file": "backups.js",
+  "guards": [
+   "backup.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "backup.manage"
+  ],
+  "mapped": [
+   {
+    "code": "backup.manage",
+    "module": "sauvegarde",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/budgets",
+  "file": "budgets.js",
+  "guards": [
+   "budgets.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "budgets.read"
+  ],
+  "mapped": [
+   {
+    "code": "budgets.read",
+    "module": "budgets",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/budgets",
+  "file": "budgets.js",
+  "guards": [
+   "budgets.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "budgets.update"
+  ],
+  "mapped": [
+   {
+    "code": "budgets.update",
+    "module": "budgets",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/bulletins/archive",
+  "file": "bulletins.js",
+  "guards": [
+   "grades.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "grades.read"
+  ],
+  "mapped": [
+   {
+    "code": "grades.read",
+    "module": "notes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/bulletins/class/:id",
+  "file": "bulletins.js",
+  "guards": [
+   "bulletins.generate"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "bulletins.generate"
+  ],
+  "mapped": [
+   {
+    "code": "bulletins.generate",
+    "module": "bulletins",
+    "action": "imprimer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/bulletins/class/:id/list",
+  "file": "bulletins.js",
+  "guards": [
+   "bulletins.generate"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "bulletins.generate"
+  ],
+  "mapped": [
+   {
+    "code": "bulletins.generate",
+    "module": "bulletins",
+    "action": "imprimer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/bulletins/class/:id/xlsx",
+  "file": "bulletins.js",
+  "guards": [
+   "bulletins.generate"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "bulletins.generate"
+  ],
+  "mapped": [
+   {
+    "code": "bulletins.generate",
+    "module": "bulletins",
+    "action": "imprimer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/bulletins/file/:id",
+  "file": "bulletins.js",
+  "guards": [
+   "grades.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "grades.read"
+  ],
+  "mapped": [
+   {
+    "code": "grades.read",
+    "module": "notes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/bulletins/student/:id",
+  "file": "bulletins.js",
+  "guards": [
+   "grades.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "grades.read"
+  ],
+  "mapped": [
+   {
+    "code": "grades.read",
+    "module": "notes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/bulletins/student/:id",
+  "file": "bulletins.js",
+  "guards": [
+   "bulletins.generate"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "bulletins.generate"
+  ],
+  "mapped": [
+   {
+    "code": "bulletins.generate",
+    "module": "bulletins",
+    "action": "imprimer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/canteen/billing",
+  "file": "canteen.js",
+  "guards": [
+   "canteen.export"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "canteen.export"
+  ],
+  "mapped": [
+   {
+    "code": "canteen.export",
+    "module": "canteen",
+    "action": "export"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/canteen/day/:day",
+  "file": "canteen.js",
+  "guards": [
+   "canteen.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "canteen.read"
+  ],
+  "mapped": [
+   {
+    "code": "canteen.read",
+    "module": "canteen",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/canteen/meals",
+  "file": "canteen.js",
+  "guards": [
+   "canteen.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "canteen.create"
+  ],
+  "mapped": [
+   {
+    "code": "canteen.create",
+    "module": "canteen",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/canteen/meals/:student/:day",
+  "file": "canteen.js",
+  "guards": [
+   "canteen.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "canteen.update"
+  ],
+  "mapped": [
+   {
+    "code": "canteen.update",
+    "module": "canteen",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/canteen/menus",
+  "file": "canteen.js",
+  "guards": [
+   "canteen.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "canteen.read"
+  ],
+  "mapped": [
+   {
+    "code": "canteen.read",
+    "module": "canteen",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/canteen/menus/:day",
+  "file": "canteen.js",
+  "guards": [
+   "canteen.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "canteen.create"
+  ],
+  "mapped": [
+   {
+    "code": "canteen.create",
+    "module": "canteen",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/canteen/plans",
+  "file": "canteen.js",
+  "guards": [
+   "canteen.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "canteen.read"
+  ],
+  "mapped": [
+   {
+    "code": "canteen.read",
+    "module": "canteen",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/canteen/plans",
+  "file": "canteen.js",
+  "guards": [
+   "canteen.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "canteen.create"
+  ],
+  "mapped": [
+   {
+    "code": "canteen.create",
+    "module": "canteen",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/canteen/plans/:id",
+  "file": "canteen.js",
+  "guards": [
+   "canteen.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "canteen.update"
+  ],
+  "mapped": [
+   {
+    "code": "canteen.update",
+    "module": "canteen",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/canteen/subscriptions",
+  "file": "canteen.js",
+  "guards": [
+   "canteen.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "canteen.read"
+  ],
+  "mapped": [
+   {
+    "code": "canteen.read",
+    "module": "canteen",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/canteen/subscriptions",
+  "file": "canteen.js",
+  "guards": [
+   "canteen.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "canteen.create"
+  ],
+  "mapped": [
+   {
+    "code": "canteen.create",
+    "module": "canteen",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/canteen/subscriptions/:id/status",
+  "file": "canteen.js",
+  "guards": [
+   "canteen.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "canteen.update"
+  ],
+  "mapped": [
+   {
+    "code": "canteen.update",
+    "module": "canteen",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/cash/report",
+  "file": "cash.js",
+  "guards": [
+   "finance.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "finance.read"
+  ],
+  "mapped": [
+   {
+    "code": "finance.read",
+    "module": "finance",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/cash/sessions",
+  "file": "cash.js",
+  "guards": [
+   "cash.read"
+  ],
+  "inline": [
+   "cash.update"
+  ],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "cash.read",
+   "cash.update"
+  ],
+  "mapped": [
+   {
+    "code": "cash.read",
+    "module": "cash",
+    "action": "voir"
+   },
+   {
+    "code": "cash.update",
+    "module": "cash",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/cash/sessions/:id",
+  "file": "cash.js",
+  "guards": [
+   "cash.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "cash.read"
+  ],
+  "mapped": [
+   {
+    "code": "cash.read",
+    "module": "cash",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/cash/sessions/:id/close",
+  "file": "cash.js",
+  "guards": [
+   "cash.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "cash.read"
+  ],
+  "mapped": [
+   {
+    "code": "cash.read",
+    "module": "cash",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/cash/sessions/current",
+  "file": "cash.js",
+  "guards": [
+   "cash.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "cash.read"
+  ],
+  "mapped": [
+   {
+    "code": "cash.read",
+    "module": "cash",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/cash/sessions/open",
+  "file": "cash.js",
+  "guards": [
+   "cash.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "cash.create"
+  ],
+  "mapped": [
+   {
+    "code": "cash.create",
+    "module": "cash",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/class-subjects",
+  "file": "assignments.js",
+  "guards": [
+   "classes.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "classes.write"
+  ],
+  "mapped": [
+   {
+    "code": "classes.write",
+    "module": "classes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/class-subjects/:id",
+  "file": "assignments.js",
+  "guards": [
+   "classes.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "classes.write"
+  ],
+  "mapped": [
+   {
+    "code": "classes.write",
+    "module": "classes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/class-subjects/:id",
+  "file": "assignments.js",
+  "guards": [
+   "classes.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "classes.write"
+  ],
+  "mapped": [
+   {
+    "code": "classes.write",
+    "module": "classes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/classes",
+  "file": "classes.js",
+  "guards": [
+   "classes.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "classes.read"
+  ],
+  "mapped": [
+   {
+    "code": "classes.read",
+    "module": "classes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/classes",
+  "file": "classes.js",
+  "guards": [
+   "classes.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "classes.write"
+  ],
+  "mapped": [
+   {
+    "code": "classes.write",
+    "module": "classes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/classes/:id",
+  "file": "classes.js",
+  "guards": [
+   "classes.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "classes.write"
+  ],
+  "mapped": [
+   {
+    "code": "classes.write",
+    "module": "classes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/classes/:id",
+  "file": "classes.js",
+  "guards": [
+   "classes.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "classes.read"
+  ],
+  "mapped": [
+   {
+    "code": "classes.read",
+    "module": "classes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/classes/:id",
+  "file": "classes.js",
+  "guards": [
+   "classes.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "classes.write"
+  ],
+  "mapped": [
+   {
+    "code": "classes.write",
+    "module": "classes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/classes/:id/promote",
+  "file": "classes.js",
+  "guards": [
+   "classes.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "classes.write"
+  ],
+  "mapped": [
+   {
+    "code": "classes.write",
+    "module": "classes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/dashboard",
+  "file": "dashboard.js",
+  "guards": [
+   "dashboard.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "dashboard.read"
+  ],
+  "mapped": [
+   {
+    "code": "dashboard.read",
+    "module": "tableau_de_bord",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/discipline",
+  "file": "discipline.js",
+  "guards": [
+   "discipline.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "discipline.read"
+  ],
+  "mapped": [
+   {
+    "code": "discipline.read",
+    "module": "discipline",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/discipline",
+  "file": "discipline.js",
+  "guards": [
+   "discipline.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "discipline.write"
+  ],
+  "mapped": [
+   {
+    "code": "discipline.write",
+    "module": "discipline",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/discipline/:id",
+  "file": "discipline.js",
+  "guards": [
+   "discipline.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "discipline.write"
+  ],
+  "mapped": [
+   {
+    "code": "discipline.write",
+    "module": "discipline",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/discipline/student/:id",
+  "file": "discipline.js",
+  "guards": [
+   "discipline.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "discipline.read"
+  ],
+  "mapped": [
+   {
+    "code": "discipline.read",
+    "module": "discipline",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/enrollments",
+  "file": "enrollments.js",
+  "guards": [
+   "students.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "students.write"
+  ],
+  "mapped": [
+   {
+    "code": "students.write",
+    "module": "eleves",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/equipment",
+  "file": "equipment.js",
+  "guards": [
+   "equipment.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "equipment.read"
+  ],
+  "mapped": [
+   {
+    "code": "equipment.read",
+    "module": "equipment",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/equipment",
+  "file": "equipment.js",
+  "guards": [
+   "equipment.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "equipment.create"
+  ],
+  "mapped": [
+   {
+    "code": "equipment.create",
+    "module": "equipment",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/equipment/:id",
+  "file": "equipment.js",
+  "guards": [
+   "equipment.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "equipment.update"
+  ],
+  "mapped": [
+   {
+    "code": "equipment.update",
+    "module": "equipment",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/equipment/:id/report-breakdown",
+  "file": "equipment.js",
+  "guards": [
+   "maintenance.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "maintenance.create"
+  ],
+  "mapped": [
+   {
+    "code": "maintenance.create",
+    "module": "maintenance",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/equipment/:id/retire",
+  "file": "equipment.js",
+  "guards": [
+   "equipment.delete"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "equipment.delete"
+  ],
+  "mapped": [
+   {
+    "code": "equipment.delete",
+    "module": "equipment",
+    "action": "delete"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/equipment/maintenance-due",
+  "file": "equipment.js",
+  "guards": [
+   "equipment.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "equipment.read"
+  ],
+  "mapped": [
+   {
+    "code": "equipment.read",
+    "module": "equipment",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/equipment/orders",
+  "file": "equipment.js",
+  "guards": [
+   "maintenance.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "maintenance.read"
+  ],
+  "mapped": [
+   {
+    "code": "maintenance.read",
+    "module": "maintenance",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/equipment/orders",
+  "file": "equipment.js",
+  "guards": [
+   "maintenance.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "maintenance.create"
+  ],
+  "mapped": [
+   {
+    "code": "maintenance.create",
+    "module": "maintenance",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/equipment/orders/:id/cancel",
+  "file": "equipment.js",
+  "guards": [
+   "maintenance.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "maintenance.update"
+  ],
+  "mapped": [
+   {
+    "code": "maintenance.update",
+    "module": "maintenance",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/equipment/orders/:id/complete",
+  "file": "equipment.js",
+  "guards": [
+   "maintenance.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "maintenance.update"
+  ],
+  "mapped": [
+   {
+    "code": "maintenance.update",
+    "module": "maintenance",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/equipment/orders/:id/start",
+  "file": "equipment.js",
+  "guards": [
+   "maintenance.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "maintenance.update"
+  ],
+  "mapped": [
+   {
+    "code": "maintenance.update",
+    "module": "maintenance",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/expenses",
+  "file": "expenses.js",
+  "guards": [
+   "expenses.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "expenses.read"
+  ],
+  "mapped": [
+   {
+    "code": "expenses.read",
+    "module": "expenses",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/expenses",
+  "file": "expenses.js",
+  "guards": [
+   "expenses.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "expenses.create"
+  ],
+  "mapped": [
+   {
+    "code": "expenses.create",
+    "module": "expenses",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/expenses/:id",
+  "file": "expenses.js",
+  "guards": [
+   "expenses.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "expenses.update"
+  ],
+  "mapped": [
+   {
+    "code": "expenses.update",
+    "module": "expenses",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/expenses/:id/reject",
+  "file": "expenses.js",
+  "guards": [
+   "expenses.validate"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "expenses.validate"
+  ],
+  "mapped": [
+   {
+    "code": "expenses.validate",
+    "module": "expenses",
+    "action": "validate"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/expenses/:id/validate",
+  "file": "expenses.js",
+  "guards": [
+   "expenses.validate"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "expenses.validate"
+  ],
+  "mapped": [
+   {
+    "code": "expenses.validate",
+    "module": "expenses",
+    "action": "validate"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/expenses/categories",
+  "file": "expenses.js",
+  "guards": [
+   "expenses.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "expenses.read"
+  ],
+  "mapped": [
+   {
+    "code": "expenses.read",
+    "module": "expenses",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/expenses/categories",
+  "file": "expenses.js",
+  "guards": [
+   "expenses.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "expenses.create"
+  ],
+  "mapped": [
+   {
+    "code": "expenses.create",
+    "module": "expenses",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/expenses/summary",
+  "file": "expenses.js",
+  "guards": [
+   "expenses.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "expenses.read"
+  ],
+  "mapped": [
+   {
+    "code": "expenses.read",
+    "module": "expenses",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/files/m/:slug/:id",
+  "file": "files.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": true,
+  "codes": [],
+  "mapped": [],
+  "status": "publique"
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/class/:id/fees",
+  "file": "finance.js",
+  "guards": [
+   "finance.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "finance.write"
+  ],
+  "mapped": [
+   {
+    "code": "finance.write",
+    "module": "finance",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/finance/fees/:id",
+  "file": "finance.js",
+  "guards": [
+   "finance.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "finance.write"
+  ],
+  "mapped": [
+   {
+    "code": "finance.write",
+    "module": "finance",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/finance/fees/:id",
+  "file": "finance.js",
+  "guards": [
+   "finance.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "finance.write"
+  ],
+  "mapped": [
+   {
+    "code": "finance.write",
+    "module": "finance",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/finance/student/:id",
+  "file": "finance.js",
+  "guards": [],
+  "inline": [
+   "finance.read",
+   "student.finance"
+  ],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "finance.read",
+   "student.finance"
+  ],
+  "mapped": [
+   {
+    "code": "finance.read",
+    "module": "finance",
+    "action": "voir"
+   },
+   {
+    "code": "student.finance",
+    "module": "finance",
+    "action": "voir (périmètre élève)"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/student/:id/fees",
+  "file": "finance.js",
+  "guards": [
+   "finance.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "finance.write"
+  ],
+  "mapped": [
+   {
+    "code": "finance.write",
+    "module": "finance",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/finance/student/:id/installments",
+  "file": "finance.js",
+  "guards": [
+   "finance.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "finance.write"
+  ],
+  "mapped": [
+   {
+    "code": "finance.write",
+    "module": "finance",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/grades/assessments",
+  "file": "grades.js",
+  "guards": [
+   "grades.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "grades.read"
+  ],
+  "mapped": [
+   {
+    "code": "grades.read",
+    "module": "notes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/grades/assessments",
+  "file": "grades.js",
+  "guards": [
+   "grades.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "grades.write"
+  ],
+  "mapped": [
+   {
+    "code": "grades.write",
+    "module": "notes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/grades/assessments/:id",
+  "file": "grades.js",
+  "guards": [
+   "grades.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "grades.write"
+  ],
+  "mapped": [
+   {
+    "code": "grades.write",
+    "module": "notes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/grades/assessments/:id",
+  "file": "grades.js",
+  "guards": [
+   "grades.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "grades.read"
+  ],
+  "mapped": [
+   {
+    "code": "grades.read",
+    "module": "notes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/grades/assessments/:id/grades",
+  "file": "grades.js",
+  "guards": [
+   "grades.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "grades.write"
+  ],
+  "mapped": [
+   {
+    "code": "grades.write",
+    "module": "notes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/grades/assessments/:id/reopen",
+  "file": "grades.js",
+  "guards": [
+   "grades.validate"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "grades.validate"
+  ],
+  "mapped": [
+   {
+    "code": "grades.validate",
+    "module": "notes",
+    "action": "validate"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/grades/assessments/:id/submit",
+  "file": "grades.js",
+  "guards": [
+   "grades.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "grades.write"
+  ],
+  "mapped": [
+   {
+    "code": "grades.write",
+    "module": "notes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/grades/assessments/:id/validate",
+  "file": "grades.js",
+  "guards": [],
+  "inline": [
+   "grades.validate",
+   "grades.write"
+  ],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "grades.validate",
+   "grades.write"
+  ],
+  "mapped": [
+   {
+    "code": "grades.validate",
+    "module": "notes",
+    "action": "validate"
+   },
+   {
+    "code": "grades.write",
+    "module": "notes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/grades/class/:id/periods",
+  "file": "grades.js",
+  "guards": [
+   "grades.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "grades.read"
+  ],
+  "mapped": [
+   {
+    "code": "grades.read",
+    "module": "notes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/grades/class/:id/periods/:p/lock",
+  "file": "grades.js",
+  "guards": [
+   "grades.validate"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "grades.validate"
+  ],
+  "mapped": [
+   {
+    "code": "grades.validate",
+    "module": "notes",
+    "action": "validate"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/grades/class/:id/periods/:p/unlock",
+  "file": "grades.js",
+  "guards": [
+   "grades.validate"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "grades.validate"
+  ],
+  "mapped": [
+   {
+    "code": "grades.validate",
+    "module": "notes",
+    "action": "validate"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/grades/class/:id/results",
+  "file": "grades.js",
+  "guards": [
+   "grades.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "grades.read"
+  ],
+  "mapped": [
+   {
+    "code": "grades.read",
+    "module": "notes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/grades/config",
+  "file": "grades.js",
+  "guards": [
+   "grades.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "grades.read"
+  ],
+  "mapped": [
+   {
+    "code": "grades.read",
+    "module": "notes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/grades/config",
+  "file": "grades.js",
+  "guards": [
+   "grades.validate"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "grades.validate"
+  ],
+  "mapped": [
+   {
+    "code": "grades.validate",
+    "module": "notes",
+    "action": "validate"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/grades/students/:id/results",
+  "file": "grades.js",
+  "guards": [
+   "grades.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "grades.read"
+  ],
+  "mapped": [
+   {
+    "code": "grades.read",
+    "module": "notes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/health",
+  "file": "index.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": true,
+  "codes": [],
+  "mapped": [],
+  "status": "publique"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/hr/contracts/:id/end",
+  "file": "hr.js",
+  "guards": [
+   "payroll.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.update"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.update",
+    "module": "payroll",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/employees",
+  "file": "hr.js",
+  "guards": [
+   "hr.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "hr.read"
+  ],
+  "mapped": [
+   {
+    "code": "hr.read",
+    "module": "hr",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/hr/employees",
+  "file": "hr.js",
+  "guards": [
+   "hr.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "hr.create"
+  ],
+  "mapped": [
+   {
+    "code": "hr.create",
+    "module": "hr",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/employees/:id",
+  "file": "hr.js",
+  "guards": [
+   "hr.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "hr.read"
+  ],
+  "mapped": [
+   {
+    "code": "hr.read",
+    "module": "hr",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/hr/employees/:id",
+  "file": "hr.js",
+  "guards": [
+   "hr.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "hr.update"
+  ],
+  "mapped": [
+   {
+    "code": "hr.update",
+    "module": "hr",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/employees/:id/components",
+  "file": "hr.js",
+  "guards": [
+   "payroll.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.read"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.read",
+    "module": "payroll",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/hr/employees/:id/components",
+  "file": "hr.js",
+  "guards": [
+   "payroll.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.update"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.update",
+    "module": "payroll",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/hr/employees/:id/contracts",
+  "file": "hr.js",
+  "guards": [
+   "payroll.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.create"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.create",
+    "module": "payroll",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/employees/:id/leave-balance",
+  "file": "hr.js",
+  "guards": [
+   "leaves.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "leaves.read"
+  ],
+  "mapped": [
+   {
+    "code": "leaves.read",
+    "module": "leaves",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/hr/employees/:id/status",
+  "file": "hr.js",
+  "guards": [
+   "hr.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "hr.update"
+  ],
+  "mapped": [
+   {
+    "code": "hr.update",
+    "module": "hr",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/hr/employees/:id/user",
+  "file": "hr.js",
+  "guards": [
+   "hr.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "hr.manage"
+  ],
+  "mapped": [
+   {
+    "code": "hr.manage",
+    "module": "hr",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/hr/employees/from-teacher/:tid",
+  "file": "hr.js",
+  "guards": [
+   "hr.create"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "hr.create"
+  ],
+  "mapped": [
+   {
+    "code": "hr.create",
+    "module": "hr",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/holidays",
+  "file": "hr.js",
+  "guards": [
+   "leaves.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "leaves.read"
+  ],
+  "mapped": [
+   {
+    "code": "leaves.read",
+    "module": "leaves",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/hr/holidays",
+  "file": "hr.js",
+  "guards": [
+   "leaves.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "leaves.update"
+  ],
+  "mapped": [
+   {
+    "code": "leaves.update",
+    "module": "leaves",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/hr/holidays/:day",
+  "file": "hr.js",
+  "guards": [
+   "leaves.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "leaves.update"
+  ],
+  "mapped": [
+   {
+    "code": "leaves.update",
+    "module": "leaves",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/leave-requests",
+  "file": "hr.js",
+  "guards": [
+   "leaves.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "leaves.read"
+  ],
+  "mapped": [
+   {
+    "code": "leaves.read",
+    "module": "leaves",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/hr/leave-requests",
+  "file": "hr.js",
+  "guards": [
+   "leaves.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "leaves.create"
+  ],
+  "mapped": [
+   {
+    "code": "leaves.create",
+    "module": "leaves",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/hr/leave-requests/:id/cancel",
+  "file": "hr.js",
+  "guards": [
+   "leaves.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "leaves.update"
+  ],
+  "mapped": [
+   {
+    "code": "leaves.update",
+    "module": "leaves",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/hr/leave-requests/:id/decision",
+  "file": "hr.js",
+  "guards": [
+   "leaves.validate"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "leaves.validate"
+  ],
+  "mapped": [
+   {
+    "code": "leaves.validate",
+    "module": "leaves",
+    "action": "validate"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/leave-types",
+  "file": "hr.js",
+  "guards": [
+   "leaves.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "leaves.read"
+  ],
+  "mapped": [
+   {
+    "code": "leaves.read",
+    "module": "leaves",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/hr/leave-types",
+  "file": "hr.js",
+  "guards": [
+   "leaves.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "leaves.create"
+  ],
+  "mapped": [
+   {
+    "code": "leaves.create",
+    "module": "leaves",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/hr/leave-types/:id",
+  "file": "hr.js",
+  "guards": [
+   "leaves.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "leaves.update"
+  ],
+  "mapped": [
+   {
+    "code": "leaves.update",
+    "module": "leaves",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/me/leave-balance",
+  "file": "hr.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [],
+  "mapped": [],
+  "status": "authentifié seul (par conception) : self-service : le dossier est celui rattaché au compte connecté (404 sinon), jamais un identifiant fourni (revue du 06/11/2026, D-J)"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/me/leave-requests",
+  "file": "hr.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [],
+  "mapped": [],
+  "status": "authentifié seul (par conception) : self-service : uniquement les demandes du dossier rattaché au compte connecté"
+ },
+ {
+  "method": "POST",
+  "path": "/api/hr/me/leave-requests",
+  "file": "hr.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [],
+  "mapped": [],
+  "status": "authentifié seul (par conception) : self-service : demande pour le dossier rattaché au compte ; l'identifiant d'employé du corps est ignoré ; validée ensuite par une autre personne"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/me/payslips",
+  "file": "hr.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [],
+  "mapped": [],
+  "status": "authentifié seul (par conception) : self-service : uniquement les bulletins des campagnes validées du dossier rattaché au compte connecté"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/payroll/components",
+  "file": "hr.js",
+  "guards": [
+   "payroll.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.read"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.read",
+    "module": "payroll",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/hr/payroll/components",
+  "file": "hr.js",
+  "guards": [
+   "payroll.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.create"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.create",
+    "module": "payroll",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/hr/payroll/components/:id",
+  "file": "hr.js",
+  "guards": [
+   "payroll.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.update"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.update",
+    "module": "payroll",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/payroll/payslips/:id",
+  "file": "hr.js",
+  "guards": [
+   "payroll.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.read"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.read",
+    "module": "payroll",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/payroll/runs",
+  "file": "hr.js",
+  "guards": [
+   "payroll.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.read"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.read",
+    "module": "payroll",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/hr/payroll/runs",
+  "file": "hr.js",
+  "guards": [
+   "payroll.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.create"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.create",
+    "module": "payroll",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/payroll/runs/:id",
+  "file": "hr.js",
+  "guards": [
+   "payroll.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.read"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.read",
+    "module": "payroll",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/hr/payroll/runs/:id/calculate",
+  "file": "hr.js",
+  "guards": [
+   "payroll.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.create"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.create",
+    "module": "payroll",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/hr/payroll/runs/:id/cancel",
+  "file": "hr.js",
+  "guards": [
+   "payroll.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.update"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.update",
+    "module": "payroll",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/payroll/runs/:id/export.csv",
+  "file": "hr.js",
+  "guards": [
+   "payroll.export"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.export"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.export",
+    "module": "payroll",
+    "action": "export"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/hr/payroll/runs/:id/validate",
+  "file": "hr.js",
+  "guards": [
+   "payroll.validate"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "payroll.validate"
+  ],
+  "mapped": [
+   {
+    "code": "payroll.validate",
+    "module": "payroll",
+    "action": "validate"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/hr/settings",
+  "file": "hr.js",
+  "guards": [
+   "hr.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "hr.read"
+  ],
+  "mapped": [
+   {
+    "code": "hr.read",
+    "module": "hr",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/hr/settings",
+  "file": "hr.js",
+  "guards": [
+   "hr.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "hr.manage"
+  ],
+  "mapped": [
+   {
+    "code": "hr.manage",
+    "module": "hr",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/library/books",
+  "file": "library.js",
+  "guards": [
+   "library.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "library.read"
+  ],
+  "mapped": [
+   {
+    "code": "library.read",
+    "module": "library",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/library/books",
+  "file": "library.js",
+  "guards": [
+   "library.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "library.create"
+  ],
+  "mapped": [
+   {
+    "code": "library.create",
+    "module": "library",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/library/books/:id",
+  "file": "library.js",
+  "guards": [
+   "library.delete"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "library.delete"
+  ],
+  "mapped": [
+   {
+    "code": "library.delete",
+    "module": "library",
+    "action": "delete"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/library/books/:id",
+  "file": "library.js",
+  "guards": [
+   "library.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "library.read"
+  ],
+  "mapped": [
+   {
+    "code": "library.read",
+    "module": "library",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/library/books/:id",
+  "file": "library.js",
+  "guards": [
+   "library.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "library.update"
+  ],
+  "mapped": [
+   {
+    "code": "library.update",
+    "module": "library",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/library/books/:id/copies",
+  "file": "library.js",
+  "guards": [
+   "library.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "library.create"
+  ],
+  "mapped": [
+   {
+    "code": "library.create",
+    "module": "library",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/library/copies/:id",
+  "file": "library.js",
+  "guards": [
+   "library.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "library.update"
+  ],
+  "mapped": [
+   {
+    "code": "library.update",
+    "module": "library",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/library/loans",
+  "file": "library.js",
+  "guards": [
+   "library.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "library.read"
+  ],
+  "mapped": [
+   {
+    "code": "library.read",
+    "module": "library",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/library/loans",
+  "file": "library.js",
+  "guards": [
+   "library.create"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "library.create"
+  ],
+  "mapped": [
+   {
+    "code": "library.create",
+    "module": "library",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/library/loans/:id/lost",
+  "file": "library.js",
+  "guards": [
+   "library.update"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "library.update"
+  ],
+  "mapped": [
+   {
+    "code": "library.update",
+    "module": "library",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/library/loans/:id/renew",
+  "file": "library.js",
+  "guards": [
+   "library.update"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "library.update"
+  ],
+  "mapped": [
+   {
+    "code": "library.update",
+    "module": "library",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/library/loans/:id/return",
+  "file": "library.js",
+  "guards": [
+   "library.update"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "library.update"
+  ],
+  "mapped": [
+   {
+    "code": "library.update",
+    "module": "library",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/library/penalties",
+  "file": "library.js",
+  "guards": [
+   "library.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "library.read"
+  ],
+  "mapped": [
+   {
+    "code": "library.read",
+    "module": "library",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/library/penalties/:id/pay",
+  "file": "library.js",
+  "guards": [
+   "library.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "library.read"
+  ],
+  "mapped": [
+   {
+    "code": "library.read",
+    "module": "library",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/library/reservations",
+  "file": "library.js",
+  "guards": [
+   "library.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "library.read"
+  ],
+  "mapped": [
+   {
+    "code": "library.read",
+    "module": "library",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/library/reservations",
+  "file": "library.js",
+  "guards": [
+   "library.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "library.create"
+  ],
+  "mapped": [
+   {
+    "code": "library.create",
+    "module": "library",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/library/reservations/:id",
+  "file": "library.js",
+  "guards": [
+   "library.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "library.update"
+  ],
+  "mapped": [
+   {
+    "code": "library.update",
+    "module": "library",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/library/settings",
+  "file": "library.js",
+  "guards": [
+   "library.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "library.read"
+  ],
+  "mapped": [
+   {
+    "code": "library.read",
+    "module": "library",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/library/settings",
+  "file": "library.js",
+  "guards": [
+   "library.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "library.manage"
+  ],
+  "mapped": [
+   {
+    "code": "library.manage",
+    "module": "library",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/library/stats",
+  "file": "library.js",
+  "guards": [
+   "library.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "library.read"
+  ],
+  "mapped": [
+   {
+    "code": "library.read",
+    "module": "library",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/lms/assignments/:id",
+  "file": "lms.js",
+  "guards": [
+   "lms_assignments.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_assignments.read"
+  ],
+  "mapped": [
+   {
+    "code": "lms_assignments.read",
+    "module": "lms_assignments",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/lms/assignments/:id",
+  "file": "lms.js",
+  "guards": [
+   "lms_assignments.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_assignments.update"
+  ],
+  "mapped": [
+   {
+    "code": "lms_assignments.update",
+    "module": "lms_assignments",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/lms/assignments/:id/status",
+  "file": "lms.js",
+  "guards": [
+   "lms_assignments.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_assignments.update"
+  ],
+  "mapped": [
+   {
+    "code": "lms_assignments.update",
+    "module": "lms_assignments",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/lms/assignments/:id/submissions",
+  "file": "lms.js",
+  "guards": [
+   "lms_assignments.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_assignments.read"
+  ],
+  "mapped": [
+   {
+    "code": "lms_assignments.read",
+    "module": "lms_assignments",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/lms/assignments/:id/submit",
+  "file": "lms.js",
+  "guards": [
+   "lms_assignments.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_assignments.create"
+  ],
+  "mapped": [
+   {
+    "code": "lms_assignments.create",
+    "module": "lms_assignments",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/lms/attempts/:id",
+  "file": "lms.js",
+  "guards": [
+   "lms_quizzes.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_quizzes.create"
+  ],
+  "mapped": [
+   {
+    "code": "lms_quizzes.create",
+    "module": "lms_quizzes",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/lms/courses",
+  "file": "lms.js",
+  "guards": [
+   "lms_courses.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "lms_courses.read"
+  ],
+  "mapped": [
+   {
+    "code": "lms_courses.read",
+    "module": "lms_courses",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/lms/courses",
+  "file": "lms.js",
+  "guards": [
+   "lms_courses.create"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "lms_courses.create"
+  ],
+  "mapped": [
+   {
+    "code": "lms_courses.create",
+    "module": "lms_courses",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/lms/courses/:id",
+  "file": "lms.js",
+  "guards": [
+   "lms_courses.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_courses.read"
+  ],
+  "mapped": [
+   {
+    "code": "lms_courses.read",
+    "module": "lms_courses",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/lms/courses/:id",
+  "file": "lms.js",
+  "guards": [
+   "lms_courses.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_courses.update"
+  ],
+  "mapped": [
+   {
+    "code": "lms_courses.update",
+    "module": "lms_courses",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/lms/courses/:id/assignments",
+  "file": "lms.js",
+  "guards": [
+   "lms_assignments.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_assignments.create"
+  ],
+  "mapped": [
+   {
+    "code": "lms_assignments.create",
+    "module": "lms_assignments",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/lms/courses/:id/items",
+  "file": "lms.js",
+  "guards": [
+   "lms_courses.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_courses.update"
+  ],
+  "mapped": [
+   {
+    "code": "lms_courses.update",
+    "module": "lms_courses",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/lms/courses/:id/progress",
+  "file": "lms.js",
+  "guards": [
+   "lms_courses.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_courses.read"
+  ],
+  "mapped": [
+   {
+    "code": "lms_courses.read",
+    "module": "lms_courses",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/lms/courses/:id/quizzes",
+  "file": "lms.js",
+  "guards": [
+   "lms_quizzes.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_quizzes.create"
+  ],
+  "mapped": [
+   {
+    "code": "lms_quizzes.create",
+    "module": "lms_quizzes",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/lms/courses/:id/status",
+  "file": "lms.js",
+  "guards": [
+   "lms_courses.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_courses.update"
+  ],
+  "mapped": [
+   {
+    "code": "lms_courses.update",
+    "module": "lms_courses",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/lms/items/:id",
+  "file": "lms.js",
+  "guards": [
+   "lms_courses.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_courses.update"
+  ],
+  "mapped": [
+   {
+    "code": "lms_courses.update",
+    "module": "lms_courses",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/lms/items/:id",
+  "file": "lms.js",
+  "guards": [
+   "lms_courses.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_courses.update"
+  ],
+  "mapped": [
+   {
+    "code": "lms_courses.update",
+    "module": "lms_courses",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/lms/items/:id/done",
+  "file": "lms.js",
+  "guards": [
+   "lms_courses.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_courses.read"
+  ],
+  "mapped": [
+   {
+    "code": "lms_courses.read",
+    "module": "lms_courses",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/lms/items/:id/done",
+  "file": "lms.js",
+  "guards": [
+   "lms_courses.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_courses.read"
+  ],
+  "mapped": [
+   {
+    "code": "lms_courses.read",
+    "module": "lms_courses",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/lms/items/:id/status",
+  "file": "lms.js",
+  "guards": [
+   "lms_courses.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_courses.update"
+  ],
+  "mapped": [
+   {
+    "code": "lms_courses.update",
+    "module": "lms_courses",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/lms/quizzes/:id",
+  "file": "lms.js",
+  "guards": [
+   "lms_quizzes.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_quizzes.read"
+  ],
+  "mapped": [
+   {
+    "code": "lms_quizzes.read",
+    "module": "lms_quizzes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/lms/quizzes/:id",
+  "file": "lms.js",
+  "guards": [
+   "lms_quizzes.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_quizzes.update"
+  ],
+  "mapped": [
+   {
+    "code": "lms_quizzes.update",
+    "module": "lms_quizzes",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/lms/quizzes/:id/attempts",
+  "file": "lms.js",
+  "guards": [
+   "lms_quizzes.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_quizzes.create"
+  ],
+  "mapped": [
+   {
+    "code": "lms_quizzes.create",
+    "module": "lms_quizzes",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/lms/quizzes/:id/results",
+  "file": "lms.js",
+  "guards": [
+   "lms_quizzes.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_quizzes.read"
+  ],
+  "mapped": [
+   {
+    "code": "lms_quizzes.read",
+    "module": "lms_quizzes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/lms/quizzes/:id/status",
+  "file": "lms.js",
+  "guards": [
+   "lms_quizzes.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_quizzes.update"
+  ],
+  "mapped": [
+   {
+    "code": "lms_quizzes.update",
+    "module": "lms_quizzes",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/lms/submissions/:id/grade",
+  "file": "lms.js",
+  "guards": [
+   "lms_assignments.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "lms_assignments.update"
+  ],
+  "mapped": [
+   {
+    "code": "lms_assignments.update",
+    "module": "lms_assignments",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/meetings",
+  "file": "meetings.js",
+  "guards": [
+   "meetings.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "meetings.read"
+  ],
+  "mapped": [
+   {
+    "code": "meetings.read",
+    "module": "meetings",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/meetings",
+  "file": "meetings.js",
+  "guards": [
+   "meetings.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "meetings.create"
+  ],
+  "mapped": [
+   {
+    "code": "meetings.create",
+    "module": "meetings",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/meetings/:id",
+  "file": "meetings.js",
+  "guards": [
+   "meetings.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "meetings.read"
+  ],
+  "mapped": [
+   {
+    "code": "meetings.read",
+    "module": "meetings",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/meetings/:id",
+  "file": "meetings.js",
+  "guards": [
+   "meetings.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "meetings.update"
+  ],
+  "mapped": [
+   {
+    "code": "meetings.update",
+    "module": "meetings",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/meetings/:id/attendance",
+  "file": "meetings.js",
+  "guards": [
+   "meetings.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "meetings.update"
+  ],
+  "mapped": [
+   {
+    "code": "meetings.update",
+    "module": "meetings",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/meetings/:id/decisions",
+  "file": "meetings.js",
+  "guards": [
+   "meetings.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "meetings.update"
+  ],
+  "mapped": [
+   {
+    "code": "meetings.update",
+    "module": "meetings",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/meetings/:id/minutes",
+  "file": "meetings.js",
+  "guards": [
+   "meetings.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "meetings.update"
+  ],
+  "mapped": [
+   {
+    "code": "meetings.update",
+    "module": "meetings",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/meetings/:id/respond",
+  "file": "meetings.js",
+  "guards": [
+   "meetings.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "meetings.read"
+  ],
+  "mapped": [
+   {
+    "code": "meetings.read",
+    "module": "meetings",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/meetings/:id/status",
+  "file": "meetings.js",
+  "guards": [
+   "meetings.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "meetings.update"
+  ],
+  "mapped": [
+   {
+    "code": "meetings.update",
+    "module": "meetings",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/meetings/decisions/:id",
+  "file": "meetings.js",
+  "guards": [
+   "meetings.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "meetings.update"
+  ],
+  "mapped": [
+   {
+    "code": "meetings.update",
+    "module": "meetings",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/messaging/attachments/:id",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "messaging.create"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.create",
+    "module": "messaging",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/messaging/conversations",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "messaging.read"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.read",
+    "module": "messaging",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/messaging/conversations",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "messaging.create"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.create",
+    "module": "messaging",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/messaging/conversations/:id/attachments",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "messaging.create"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.create",
+    "module": "messaging",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/messaging/conversations/:id/media",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "messaging.read"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.read",
+    "module": "messaging",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/messaging/conversations/:id/members",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "messaging.create"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.create",
+    "module": "messaging",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/messaging/conversations/:id/members/:uid",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.create"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "messaging.create"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.create",
+    "module": "messaging",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/messaging/conversations/:id/messages",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "messaging.read"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.read",
+    "module": "messaging",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/messaging/conversations/:id/messages",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "messaging.create"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.create",
+    "module": "messaging",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/messaging/conversations/:id/read",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "messaging.read"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.read",
+    "module": "messaging",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/messaging/features",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "messaging.read"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.read",
+    "module": "messaging",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/messaging/messages/:id/receipts",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "messaging.read"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.read",
+    "module": "messaging",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/messaging/presence",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "messaging.read"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.read",
+    "module": "messaging",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/messaging/users",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "messaging.read"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.read",
+    "module": "messaging",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/messaging/ws-ticket",
+  "file": "messaging.js",
+  "guards": [
+   "messaging.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "messaging.read"
+  ],
+  "mapped": [
+   {
+    "code": "messaging.read",
+    "module": "messaging",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/notifications",
+  "file": "notifications.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [],
+  "mapped": [],
+  "status": "authentifié seul (par conception) : filtrées par utilisateur et par rôle dans la requête"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/notifications/:id/read",
+  "file": "notifications.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [],
+  "mapped": [],
+  "status": "authentifié seul (par conception) : vérifie que la notification est adressée à l'utilisateur ou à son rôle ; l'état lu est propre à l'utilisateur"
+ },
+ {
+  "method": "GET",
+  "path": "/api/notifications/center",
+  "file": "notifications.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [],
+  "mapped": [],
+  "status": "authentifié seul (par conception) : chaque tâche n'est calculée que si l'utilisateur détient le droit correspondant ; messages et notifications limités à l'utilisateur"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/notifications/read-all",
+  "file": "notifications.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [],
+  "mapped": [],
+  "status": "authentifié seul (par conception) : n'agit que sur les notifications de l'utilisateur connecté"
+ },
+ {
+  "method": "GET",
+  "path": "/api/parents",
+  "file": "parents.js",
+  "guards": [
+   "parents.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "parents.read"
+  ],
+  "mapped": [
+   {
+    "code": "parents.read",
+    "module": "parents",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/parents",
+  "file": "parents.js",
+  "guards": [
+   "parents.write"
+  ],
+  "inline": [
+   "parents.read"
+  ],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "parents.write",
+   "parents.read"
+  ],
+  "mapped": [
+   {
+    "code": "parents.write",
+    "module": "parents",
+    "action": "modifier"
+   },
+   {
+    "code": "parents.read",
+    "module": "parents",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/parents/:id",
+  "file": "parents.js",
+  "guards": [
+   "parents.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "parents.write"
+  ],
+  "mapped": [
+   {
+    "code": "parents.write",
+    "module": "parents",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/parents/:id",
+  "file": "parents.js",
+  "guards": [],
+  "inline": [
+   "student.finance",
+   "users.manage"
+  ],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "student.finance",
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "student.finance",
+    "module": "finance",
+    "action": "voir (périmètre élève)"
+   },
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/parents/:id",
+  "file": "parents.js",
+  "guards": [
+   "parents.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "parents.write"
+  ],
+  "mapped": [
+   {
+    "code": "parents.write",
+    "module": "parents",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/parents/:id/account",
+  "file": "parents.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/parents/:id/children",
+  "file": "parents.js",
+  "guards": [
+   "parents.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "parents.write"
+  ],
+  "mapped": [
+   {
+    "code": "parents.write",
+    "module": "parents",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/parents/:id/children/:sid",
+  "file": "parents.js",
+  "guards": [
+   "parents.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "parents.write"
+  ],
+  "mapped": [
+   {
+    "code": "parents.write",
+    "module": "parents",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/parents/options",
+  "file": "parents.js",
+  "guards": [
+   "students.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "students.write"
+  ],
+  "mapped": [
+   {
+    "code": "students.write",
+    "module": "eleves",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/payments",
+  "file": "payments.js",
+  "guards": [
+   "finance.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "finance.read"
+  ],
+  "mapped": [
+   {
+    "code": "finance.read",
+    "module": "finance",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/payments",
+  "file": "payments.js",
+  "guards": [
+   "finance.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "finance.write"
+  ],
+  "mapped": [
+   {
+    "code": "finance.write",
+    "module": "finance",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/payments/:id/cancel",
+  "file": "payments.js",
+  "guards": [
+   "finance.cancel"
+  ],
+  "inline": [
+   "finance.write",
+   "student.finance"
+  ],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "finance.cancel",
+   "finance.write",
+   "student.finance"
+  ],
+  "mapped": [
+   {
+    "code": "finance.cancel",
+    "module": "finance",
+    "action": "annuler"
+   },
+   {
+    "code": "finance.write",
+    "module": "finance",
+    "action": "modifier"
+   },
+   {
+    "code": "student.finance",
+    "module": "finance",
+    "action": "voir (périmètre élève)"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/payments/:id/cancel-request",
+  "file": "payment-cancellations.js",
+  "guards": [
+   "finance.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "finance.write"
+  ],
+  "mapped": [
+   {
+    "code": "finance.write",
+    "module": "finance",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/payments/:id/receipt",
+  "file": "payments.js",
+  "guards": [],
+  "inline": [
+   "finance.write",
+   "student.finance"
+  ],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "finance.write",
+   "student.finance"
+  ],
+  "mapped": [
+   {
+    "code": "finance.write",
+    "module": "finance",
+    "action": "modifier"
+   },
+   {
+    "code": "student.finance",
+    "module": "finance",
+    "action": "voir (périmètre élève)"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/payments/cancel-requests",
+  "file": "payment-cancellations.js",
+  "guards": [
+   "finance.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "finance.read"
+  ],
+  "mapped": [
+   {
+    "code": "finance.read",
+    "module": "finance",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/payments/cancel-requests/:rid/approve",
+  "file": "payment-cancellations.js",
+  "guards": [
+   "finance.cancel"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "finance.cancel"
+  ],
+  "mapped": [
+   {
+    "code": "finance.cancel",
+    "module": "finance",
+    "action": "annuler"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/payments/cancel-requests/:rid/reject",
+  "file": "payment-cancellations.js",
+  "guards": [
+   "finance.cancel"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "finance.cancel"
+  ],
+  "mapped": [
+   {
+    "code": "finance.cancel",
+    "module": "finance",
+    "action": "annuler"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/payments/debts",
+  "file": "payments.js",
+  "guards": [
+   "finance.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "finance.read"
+  ],
+  "mapped": [
+   {
+    "code": "finance.read",
+    "module": "finance",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/payments/methods",
+  "file": "payments.js",
+  "guards": [
+   "finance.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "finance.write"
+  ],
+  "mapped": [
+   {
+    "code": "finance.write",
+    "module": "finance",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/reports",
+  "file": "reports.js",
+  "guards": [
+   "reports.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "reports.read"
+  ],
+  "mapped": [
+   {
+    "code": "reports.read",
+    "module": "rapports",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/reports/:id",
+  "file": "reports.js",
+  "guards": [
+   "reports.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "reports.read"
+  ],
+  "mapped": [
+   {
+    "code": "reports.read",
+    "module": "rapports",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/reports/:id/export",
+  "file": "reports.js",
+  "guards": [
+   "reports.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "reports.read"
+  ],
+  "mapped": [
+   {
+    "code": "reports.read",
+    "module": "rapports",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/role-changes",
+  "file": "admin.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/roles",
+  "file": "admin.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/roles/:id/permissions",
+  "file": "admin.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/school-years",
+  "file": "years.js",
+  "guards": [
+   "classes.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "classes.read"
+  ],
+  "mapped": [
+   {
+    "code": "classes.read",
+    "module": "classes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/school-years",
+  "file": "years.js",
+  "guards": [
+   "classes.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "classes.write"
+  ],
+  "mapped": [
+   {
+    "code": "classes.write",
+    "module": "classes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/school-years/:id/current",
+  "file": "years.js",
+  "guards": [
+   "classes.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "classes.write"
+  ],
+  "mapped": [
+   {
+    "code": "classes.write",
+    "module": "classes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings",
+  "file": "settings.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [],
+  "mapped": [],
+  "status": "authentifié seul (par conception) : identité publique de l'école (nom, adresse, téléphone) ; l'écriture exige un droit"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/settings",
+  "file": "settings.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/settings/banner",
+  "file": "settings.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/settings/banner-image",
+  "file": "settings.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/banner-image",
+  "file": "settings.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [],
+  "mapped": [],
+  "status": "authentifié seul (par conception) : image de bannière de l'établissement, non confidentielle ; type vérifié à l'écriture, servie avec nosniff ; l'écriture exige users.manage"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/settings/banner-image",
+  "file": "settings.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/settings/logo",
+  "file": "settings.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [],
+  "mapped": [],
+  "status": "authentifié seul (par conception) : logo de l'établissement, non confidentiel (affiché dans la bannière à tout compte connecté) ; l'écriture exige users.manage"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/settings/logo",
+  "file": "settings.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/setup",
+  "file": "setup.js",
+  "guards": [
+   "settings.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "settings.manage"
+  ],
+  "mapped": [
+   {
+    "code": "settings.manage",
+    "module": "settings",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/setup/:code",
+  "file": "setup.js",
+  "guards": [
+   "settings.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "settings.manage"
+  ],
+  "mapped": [
+   {
+    "code": "settings.manage",
+    "module": "settings",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/setup/:code",
+  "file": "setup.js",
+  "guards": [
+   "settings.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "settings.manage"
+  ],
+  "mapped": [
+   {
+    "code": "settings.manage",
+    "module": "settings",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/setup/:code/skip",
+  "file": "setup.js",
+  "guards": [
+   "settings.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "settings.manage"
+  ],
+  "mapped": [
+   {
+    "code": "settings.manage",
+    "module": "settings",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/setup/complete",
+  "file": "setup.js",
+  "guards": [
+   "settings.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "settings.manage"
+  ],
+  "mapped": [
+   {
+    "code": "settings.manage",
+    "module": "settings",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/stock/alerts",
+  "file": "stock.js",
+  "guards": [
+   "stock.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "stock.read"
+  ],
+  "mapped": [
+   {
+    "code": "stock.read",
+    "module": "stock",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/stock/inventories",
+  "file": "stock.js",
+  "guards": [
+   "stock.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "stock.read"
+  ],
+  "mapped": [
+   {
+    "code": "stock.read",
+    "module": "stock",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/stock/inventories",
+  "file": "stock.js",
+  "guards": [
+   "stock.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "stock.create"
+  ],
+  "mapped": [
+   {
+    "code": "stock.create",
+    "module": "stock",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/stock/inventories/:id",
+  "file": "stock.js",
+  "guards": [
+   "stock.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "stock.read"
+  ],
+  "mapped": [
+   {
+    "code": "stock.read",
+    "module": "stock",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/stock/inventories/:id/close",
+  "file": "stock.js",
+  "guards": [
+   "stock.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "stock.update"
+  ],
+  "mapped": [
+   {
+    "code": "stock.update",
+    "module": "stock",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/stock/inventories/:id/lines",
+  "file": "stock.js",
+  "guards": [
+   "stock.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "stock.update"
+  ],
+  "mapped": [
+   {
+    "code": "stock.update",
+    "module": "stock",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/stock/items",
+  "file": "stock.js",
+  "guards": [
+   "stock.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "stock.read"
+  ],
+  "mapped": [
+   {
+    "code": "stock.read",
+    "module": "stock",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/stock/items",
+  "file": "stock.js",
+  "guards": [
+   "stock.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "stock.create"
+  ],
+  "mapped": [
+   {
+    "code": "stock.create",
+    "module": "stock",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/stock/items/:id",
+  "file": "stock.js",
+  "guards": [
+   "stock.delete"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "stock.delete"
+  ],
+  "mapped": [
+   {
+    "code": "stock.delete",
+    "module": "stock",
+    "action": "delete"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/stock/items/:id",
+  "file": "stock.js",
+  "guards": [
+   "stock.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "stock.update"
+  ],
+  "mapped": [
+   {
+    "code": "stock.update",
+    "module": "stock",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/stock/items/:id/movements",
+  "file": "stock.js",
+  "guards": [
+   "stock.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "stock.read"
+  ],
+  "mapped": [
+   {
+    "code": "stock.read",
+    "module": "stock",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/stock/items/:id/movements",
+  "file": "stock.js",
+  "guards": [
+   "stock.create"
+  ],
+  "inline": [
+   "stock.update"
+  ],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "stock.create",
+   "stock.update"
+  ],
+  "mapped": [
+   {
+    "code": "stock.create",
+    "module": "stock",
+    "action": "create"
+   },
+   {
+    "code": "stock.update",
+    "module": "stock",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/stock/valuation",
+  "file": "stock.js",
+  "guards": [
+   "stock.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "stock.read"
+  ],
+  "mapped": [
+   {
+    "code": "stock.read",
+    "module": "stock",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/students",
+  "file": "students.js",
+  "guards": [
+   "students.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "students.read"
+  ],
+  "mapped": [
+   {
+    "code": "students.read",
+    "module": "eleves",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/students",
+  "file": "students.js",
+  "guards": [
+   "students.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "students.write"
+  ],
+  "mapped": [
+   {
+    "code": "students.write",
+    "module": "eleves",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/students/:id",
+  "file": "students.js",
+  "guards": [
+   "students.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "students.write"
+  ],
+  "mapped": [
+   {
+    "code": "students.write",
+    "module": "eleves",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/students/:id",
+  "file": "students.js",
+  "guards": [
+   "students.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "students.read"
+  ],
+  "mapped": [
+   {
+    "code": "students.read",
+    "module": "eleves",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/students/:id",
+  "file": "students.js",
+  "guards": [
+   "students.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "students.write"
+  ],
+  "mapped": [
+   {
+    "code": "students.write",
+    "module": "eleves",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/students/:id/account",
+  "file": "student-extras.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/students/:id/card",
+  "file": "student-extras.js",
+  "guards": [
+   "students.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "students.read"
+  ],
+  "mapped": [
+   {
+    "code": "students.read",
+    "module": "eleves",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/students/:id/card.svg",
+  "file": "student-extras.js",
+  "guards": [
+   "students.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "students.read"
+  ],
+  "mapped": [
+   {
+    "code": "students.read",
+    "module": "eleves",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/students/:id/class",
+  "file": "students.js",
+  "guards": [
+   "students.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "students.write"
+  ],
+  "mapped": [
+   {
+    "code": "students.write",
+    "module": "eleves",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/students/:id/parents",
+  "file": "students.js",
+  "guards": [
+   "students.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "students.write"
+  ],
+  "mapped": [
+   {
+    "code": "students.write",
+    "module": "eleves",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/students/:id/parents/:pid",
+  "file": "students.js",
+  "guards": [
+   "students.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "students.write"
+  ],
+  "mapped": [
+   {
+    "code": "students.write",
+    "module": "eleves",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/students/:id/photo",
+  "file": "students.js",
+  "guards": [
+   "students.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "students.read"
+  ],
+  "mapped": [
+   {
+    "code": "students.read",
+    "module": "eleves",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/students/:id/photo",
+  "file": "students.js",
+  "guards": [
+   "students.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "students.write"
+  ],
+  "mapped": [
+   {
+    "code": "students.write",
+    "module": "eleves",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/students/import",
+  "file": "student-extras.js",
+  "guards": [
+   "students.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "students.write"
+  ],
+  "mapped": [
+   {
+    "code": "students.write",
+    "module": "eleves",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/subjects",
+  "file": "subjects.js",
+  "guards": [
+   "classes.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "classes.read"
+  ],
+  "mapped": [
+   {
+    "code": "classes.read",
+    "module": "classes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/subjects",
+  "file": "subjects.js",
+  "guards": [
+   "classes.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "classes.write"
+  ],
+  "mapped": [
+   {
+    "code": "classes.write",
+    "module": "classes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/subjects/:id",
+  "file": "subjects.js",
+  "guards": [
+   "classes.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "classes.write"
+  ],
+  "mapped": [
+   {
+    "code": "classes.write",
+    "module": "classes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/subjects/:id",
+  "file": "subjects.js",
+  "guards": [
+   "classes.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "classes.read"
+  ],
+  "mapped": [
+   {
+    "code": "classes.read",
+    "module": "classes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/subjects/:id",
+  "file": "subjects.js",
+  "guards": [
+   "classes.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "classes.write"
+  ],
+  "mapped": [
+   {
+    "code": "classes.write",
+    "module": "classes",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/subjects/:id/programs",
+  "file": "subjects.js",
+  "guards": [
+   "subjects.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "subjects.read"
+  ],
+  "mapped": [
+   {
+    "code": "subjects.read",
+    "module": "subjects",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/subjects/:id/programs",
+  "file": "subjects.js",
+  "guards": [
+   "subjects.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "subjects.create"
+  ],
+  "mapped": [
+   {
+    "code": "subjects.create",
+    "module": "subjects",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/subjects/:id/programs/:pid",
+  "file": "subjects.js",
+  "guards": [
+   "subjects.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "subjects.update"
+  ],
+  "mapped": [
+   {
+    "code": "subjects.update",
+    "module": "subjects",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/subjects/:id/programs/:pid",
+  "file": "subjects.js",
+  "guards": [
+   "subjects.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "subjects.update"
+  ],
+  "mapped": [
+   {
+    "code": "subjects.update",
+    "module": "subjects",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/teachers",
+  "file": "teachers.js",
+  "guards": [
+   "teachers.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "teachers.read"
+  ],
+  "mapped": [
+   {
+    "code": "teachers.read",
+    "module": "enseignants",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/teachers",
+  "file": "teachers.js",
+  "guards": [
+   "teachers.write"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "teachers.write"
+  ],
+  "mapped": [
+   {
+    "code": "teachers.write",
+    "module": "enseignants",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/teachers/:id",
+  "file": "teachers.js",
+  "guards": [
+   "teachers.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "teachers.write"
+  ],
+  "mapped": [
+   {
+    "code": "teachers.write",
+    "module": "enseignants",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/teachers/:id",
+  "file": "teachers.js",
+  "guards": [
+   "teachers.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "teachers.read"
+  ],
+  "mapped": [
+   {
+    "code": "teachers.read",
+    "module": "enseignants",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/teachers/:id",
+  "file": "teachers.js",
+  "guards": [
+   "teachers.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "teachers.write"
+  ],
+  "mapped": [
+   {
+    "code": "teachers.write",
+    "module": "enseignants",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/teachers/:id/experience",
+  "file": "teachers.js",
+  "guards": [
+   "teachers.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "teachers.write"
+  ],
+  "mapped": [
+   {
+    "code": "teachers.write",
+    "module": "enseignants",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/teachers/:id/experience/:eid",
+  "file": "teachers.js",
+  "guards": [
+   "teachers.write"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "teachers.write"
+  ],
+  "mapped": [
+   {
+    "code": "teachers.write",
+    "module": "enseignants",
+    "action": "modifier"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/teachers/:id/history",
+  "file": "teachers.js",
+  "guards": [
+   "teachers.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "teachers.read"
+  ],
+  "mapped": [
+   {
+    "code": "teachers.read",
+    "module": "enseignants",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/teachers/options",
+  "file": "teachers.js",
+  "guards": [
+   "classes.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "classes.read"
+  ],
+  "mapped": [
+   {
+    "code": "classes.read",
+    "module": "classes",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tickets",
+  "file": "tickets.js",
+  "guards": [
+   "tickets.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "tickets.read"
+  ],
+  "mapped": [
+   {
+    "code": "tickets.read",
+    "module": "tickets",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/tickets",
+  "file": "tickets.js",
+  "guards": [
+   "tickets.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "tickets.create"
+  ],
+  "mapped": [
+   {
+    "code": "tickets.create",
+    "module": "tickets",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/tickets/:id",
+  "file": "tickets.js",
+  "guards": [
+   "tickets.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "tickets.read"
+  ],
+  "mapped": [
+   {
+    "code": "tickets.read",
+    "module": "tickets",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/tickets/:id/assign",
+  "file": "tickets.js",
+  "guards": [
+   "tickets.validate"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "tickets.validate"
+  ],
+  "mapped": [
+   {
+    "code": "tickets.validate",
+    "module": "tickets",
+    "action": "validate"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/tickets/:id/comments",
+  "file": "tickets.js",
+  "guards": [
+   "tickets.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "tickets.create"
+  ],
+  "mapped": [
+   {
+    "code": "tickets.create",
+    "module": "tickets",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/tickets/:id/status",
+  "file": "tickets.js",
+  "guards": [
+   "tickets.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "tickets.create"
+  ],
+  "mapped": [
+   {
+    "code": "tickets.create",
+    "module": "tickets",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/timetable/availability/:teacherId",
+  "file": "timetable.js",
+  "guards": [
+   "timetable.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "timetable.read"
+  ],
+  "mapped": [
+   {
+    "code": "timetable.read",
+    "module": "timetable",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/timetable/availability/:teacherId",
+  "file": "timetable.js",
+  "guards": [
+   "timetable.update"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "timetable.update"
+  ],
+  "mapped": [
+   {
+    "code": "timetable.update",
+    "module": "timetable",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/timetable/conflicts",
+  "file": "timetable.js",
+  "guards": [
+   "timetable.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "timetable.read"
+  ],
+  "mapped": [
+   {
+    "code": "timetable.read",
+    "module": "timetable",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/timetable/entries",
+  "file": "timetable.js",
+  "guards": [
+   "timetable.read"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "timetable.read"
+  ],
+  "mapped": [
+   {
+    "code": "timetable.read",
+    "module": "timetable",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/timetable/entries",
+  "file": "timetable.js",
+  "guards": [
+   "timetable.create"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "timetable.create"
+  ],
+  "mapped": [
+   {
+    "code": "timetable.create",
+    "module": "timetable",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/timetable/entries/:id",
+  "file": "timetable.js",
+  "guards": [
+   "timetable.delete"
+  ],
+  "inline": [
+   "timetable.validate"
+  ],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "timetable.delete",
+   "timetable.validate"
+  ],
+  "mapped": [
+   {
+    "code": "timetable.delete",
+    "module": "timetable",
+    "action": "delete"
+   },
+   {
+    "code": "timetable.validate",
+    "module": "timetable",
+    "action": "validate"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/timetable/entries/:id",
+  "file": "timetable.js",
+  "guards": [
+   "timetable.update"
+  ],
+  "inline": [
+   "timetable.validate"
+  ],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "timetable.update",
+   "timetable.validate"
+  ],
+  "mapped": [
+   {
+    "code": "timetable.update",
+    "module": "timetable",
+    "action": "update"
+   },
+   {
+    "code": "timetable.validate",
+    "module": "timetable",
+    "action": "validate"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/timetable/generate",
+  "file": "timetable.js",
+  "guards": [
+   "timetable.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "timetable.create"
+  ],
+  "mapped": [
+   {
+    "code": "timetable.create",
+    "module": "timetable",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/timetable/slots",
+  "file": "timetable.js",
+  "guards": [
+   "timetable.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "timetable.read"
+  ],
+  "mapped": [
+   {
+    "code": "timetable.read",
+    "module": "timetable",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/timetable/slots",
+  "file": "timetable.js",
+  "guards": [
+   "timetable.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "timetable.update"
+  ],
+  "mapped": [
+   {
+    "code": "timetable.update",
+    "module": "timetable",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/timetable/validate",
+  "file": "timetable.js",
+  "guards": [
+   "timetable.validate"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "timetable.validate"
+  ],
+  "mapped": [
+   {
+    "code": "timetable.validate",
+    "module": "timetable",
+    "action": "validate"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/transport/alerts",
+  "file": "transport.js",
+  "guards": [
+   "transport.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.read"
+  ],
+  "mapped": [
+   {
+    "code": "transport.read",
+    "module": "transport",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/transport/assignments/:id/end",
+  "file": "transport.js",
+  "guards": [
+   "transport.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.update"
+  ],
+  "mapped": [
+   {
+    "code": "transport.update",
+    "module": "transport",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/transport/drivers",
+  "file": "transport.js",
+  "guards": [
+   "transport.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.read"
+  ],
+  "mapped": [
+   {
+    "code": "transport.read",
+    "module": "transport",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/transport/drivers",
+  "file": "transport.js",
+  "guards": [
+   "transport.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.create"
+  ],
+  "mapped": [
+   {
+    "code": "transport.create",
+    "module": "transport",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/transport/drivers/:id",
+  "file": "transport.js",
+  "guards": [
+   "transport.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.update"
+  ],
+  "mapped": [
+   {
+    "code": "transport.update",
+    "module": "transport",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/transport/routes",
+  "file": "transport.js",
+  "guards": [
+   "transport.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.read"
+  ],
+  "mapped": [
+   {
+    "code": "transport.read",
+    "module": "transport",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/transport/routes",
+  "file": "transport.js",
+  "guards": [
+   "transport.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.create"
+  ],
+  "mapped": [
+   {
+    "code": "transport.create",
+    "module": "transport",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/transport/routes/:id",
+  "file": "transport.js",
+  "guards": [
+   "transport.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.update"
+  ],
+  "mapped": [
+   {
+    "code": "transport.update",
+    "module": "transport",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/transport/routes/:id/assign",
+  "file": "transport.js",
+  "guards": [
+   "transport.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.update"
+  ],
+  "mapped": [
+   {
+    "code": "transport.update",
+    "module": "transport",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/transport/routes/:id/manifest",
+  "file": "transport.js",
+  "guards": [
+   "transport.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.read"
+  ],
+  "mapped": [
+   {
+    "code": "transport.read",
+    "module": "transport",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/transport/routes/:id/stops",
+  "file": "transport.js",
+  "guards": [
+   "transport.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.update"
+  ],
+  "mapped": [
+   {
+    "code": "transport.update",
+    "module": "transport",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "DELETE",
+  "path": "/api/transport/routes/:id/stops/:sid",
+  "file": "transport.js",
+  "guards": [
+   "transport.delete"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.delete"
+  ],
+  "mapped": [
+   {
+    "code": "transport.delete",
+    "module": "transport",
+    "action": "delete"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/transport/vehicles",
+  "file": "transport.js",
+  "guards": [
+   "transport.read"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.read"
+  ],
+  "mapped": [
+   {
+    "code": "transport.read",
+    "module": "transport",
+    "action": "voir"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/transport/vehicles",
+  "file": "transport.js",
+  "guards": [
+   "transport.create"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.create"
+  ],
+  "mapped": [
+   {
+    "code": "transport.create",
+    "module": "transport",
+    "action": "create"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/transport/vehicles/:id",
+  "file": "transport.js",
+  "guards": [
+   "transport.update"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "transport.update"
+  ],
+  "mapped": [
+   {
+    "code": "transport.update",
+    "module": "transport",
+    "action": "update"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/users",
+  "file": "admin.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "POST",
+  "path": "/api/users",
+  "file": "admin.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/users/:id",
+  "file": "admin.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": true,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "PUT",
+  "path": "/api/users/:id/password",
+  "file": "admin.js",
+  "guards": [
+   "users.manage"
+  ],
+  "inline": [],
+  "scope": false,
+  "public": false,
+  "codes": [
+   "users.manage"
+  ],
+  "mapped": [
+   {
+    "code": "users.manage",
+    "module": "utilisateurs",
+    "action": "administrer"
+   }
+  ],
+  "status": "protégée"
+ },
+ {
+  "method": "GET",
+  "path": "/api/verify/bulletin/:slug/:code",
+  "file": "verify.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": true,
+  "codes": [],
+  "mapped": [],
+  "status": "publique"
+ },
+ {
+  "method": "GET",
+  "path": "/api/verify/student/:slug/:matricule/:sig",
+  "file": "verify.js",
+  "guards": [],
+  "inline": [],
+  "scope": false,
+  "public": true,
+  "codes": [],
+  "mapped": [],
+  "status": "publique"
+ }
+]

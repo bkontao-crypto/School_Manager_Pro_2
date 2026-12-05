@@ -1,0 +1,10 @@
+const crypto=require('crypto'),fs=require('fs'),path=require('path');
+const sf=path.join(__dirname,'../../database/.secret');
+const SECRET=process.env.JWT_SECRET||(fs.existsSync(sf)?fs.readFileSync(sf,'utf8'):(()=>{const s=crypto.randomBytes(32).toString('hex');fs.writeFileSync(sf,s,{mode:0o600});return s;})());
+const b64=b=>Buffer.from(b).toString('base64url');
+exports.hashPassword=pw=>{const salt=crypto.randomBytes(16);return `s1$${salt.toString('hex')}$${crypto.scryptSync(pw,salt,64).toString('hex')}`;};
+exports.verifyPassword=(pw,h)=>{try{const[,s,x]=h.split('$');const a=crypto.scryptSync(pw,Buffer.from(s,'hex'),64),b=Buffer.from(x,'hex');return a.length===b.length&&crypto.timingSafeEqual(a,b);}catch{return false;}};
+const sig=d=>crypto.createHmac('sha256',SECRET).update(d).digest('base64url');
+exports.signToken=(payload,ttl=8*3600)=>{const d=b64(JSON.stringify({...payload,exp:Math.floor(Date.now()/1000)+ttl}));return d+'.'+sig(d);};
+exports.verifyToken=t=>{try{const[d,s]=String(t).split('.');const x=sig(d);if(!s||s.length!==x.length||!crypto.timingSafeEqual(Buffer.from(s),Buffer.from(x)))return null;
+ const p=JSON.parse(Buffer.from(d,'base64url'));return p.exp>Date.now()/1000?p:null;}catch{return null;}};
